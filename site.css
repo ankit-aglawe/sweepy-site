@@ -169,7 +169,7 @@ footer .wrap>span{color:var(--muted)}
 .know h3{font-size:20px;margin-bottom:8px}.know p{color:var(--ink-2);margin:0;font-size:15px}
 .know pre{margin:14px 0 0;background:#17151f;color:#e7e5ef;border-radius:12px;padding:12px 14px;font:13px ui-monospace,Menlo,monospace;overflow-x:auto}
 .know code{font:13px ui-monospace,Menlo,monospace;background:var(--bg);border-radius:6px;padding:1px 5px;}
-@media (max-width:900px){.platforms,.steps,.know{grid-template-columns:minmax(0,1fr)}.dl .dl-hero{padding:36px 20px 32px}.dl-sec{margin-top:48px}}
+@media (max-width:900px){.dl .dl-hero{padding:36px 20px 32px}.dl-sec{margin-top:48px}}
 
 /* download page: the thank-you line that appears after the Download click */
 .thanks{margin:14px 0 0;font-size:14.5px;color:var(--ink-2);animation:thanks .4s cubic-bezier(.22,1,.36,1)}
@@ -178,3 +178,17 @@ footer .wrap>span{color:var(--muted)}
 @keyframes thanks{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.thanks{animation:none}}
 footer .foot-coffee{display:inline-flex;align-items:center;gap:6px}footer .foot-coffee svg{width:15px;height:15px}
+
+/* responsive polish (320 to 1024) */
+.btn{white-space:nowrap}
+.feats-tabs{position:relative} /* offsetLeft for the scroll-into-view in index.html */
+.prose code,.know code,.box code{overflow-wrap:anywhere}
+footer nav{flex-wrap:wrap;column-gap:20px;row-gap:0}footer nav a{white-space:nowrap}
+@media (max-width:700px){.platforms,.steps,.know{grid-template-columns:minmax(0,1fr)}
+  footer nav{margin-left:0;width:100%}footer nav a{display:inline-flex;align-items:center;min-height:44px}}
+@media (max-width:400px){
+  .nav .wrap{gap:12px}.nav-ctas{gap:8px}.nav .btn,.nav .btn:hover{padding:0 14px}.nav .coffee{padding:0 12px}
+  .nav .brand{font-size:20px;gap:8px}.nav .brand svg{width:30px;height:30px}
+  .hero-card{padding:24px 10px 10px}.hero h1,.hero p{padding:0 6px}
+  .dl .dl-hero{padding:32px 16px 28px}.btn.big{padding:0 22px}
+  .box,.know>div{padding:22px 20px}}
