@@ -1,0 +1,5 @@
+# build output, made again by the tools
+tools/demo-build/dist/
+tools/clips/out/
+node_modules/
+.DS_Store
