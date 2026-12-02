@@ -1,12 +1,12 @@
 // Refresh sweepy.sh's live demo (demo.html, embedded on the home page) from the app repo, outside the repo:
-//   node tools/sync-demo.mjs [path/to/cleanmac]
+//   node tools/sync-demo.mjs [path/to/sweepy]
 // 1. builds the demo page (tools/demo-build) from the app's UI, 2. copies it here, 3. swaps in the realistic made-up scan
 // (tools/make-demo.mjs; never a real Mac), 4. adds the Download button, footer links and page meta.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const site = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const repo = path.resolve(process.argv[2] || path.join(site, '../cleanmac'));
+const repo = path.resolve(process.argv[2] || path.join(site, '../sweepy'));
 const dist = path.join(site, 'tools/demo-build/dist');
 
 execFileSync(process.execPath, [path.join(site, 'tools/demo-build/build.mjs'), path.join(repo, 'app')], { stdio: 'inherit' });

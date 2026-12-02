@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 const here = path.dirname(new URL(import.meta.url).pathname);
-const app = path.resolve(process.argv[2] || path.join(here, '../../../cleanmac/app'));
+const app = path.resolve(process.argv[2] || path.join(here, '../../../sweepy/app'));
 const { copyUi } = await import(path.join(app, 'build.mjs'));
 const out = path.join(here, 'dist');
 const fixture = path.join(app, 'test/fixtures/home');
