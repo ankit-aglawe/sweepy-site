@@ -1,23 +1,36 @@
-// Sweepy runs on Apple Silicon Macs; Linux and Windows are coming. The Download button stays "Download for Mac"
-// everywhere (people often grab it for a Mac), with an honest note on other systems; phones get a share-the-link button.
+// Sweepy runs on Mac (Apple Silicon), Windows and Linux: the Download button follows the system you're on.
+// Phones get a share-the-link button instead. window.SWEEPY_OS tells the download page which install steps to show.
 // ponytail: user-agent sniffing; good enough for a label.
 (() => {
   const ua = navigator.userAgent;
   const os = /iPhone|iPad|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'phone' // iPadOS says "Macintosh"
     : /Windows/.test(ua) ? 'windows' : /Linux|CrOS|X11/.test(ua) && !/Mac/.test(ua) ? 'linux' : 'mac';
-  // after a real download click (download page only): one thank-you line with the coffee link
-  if (os !== 'phone') document.querySelectorAll('[data-get]').forEach((b) => b.addEventListener('click', () => document.querySelectorAll('[data-thanks]').forEach((t) => { t.hidden = false; })));
-  if (os === 'mac') return;
-  const note = { phone: 'Sweepy runs on your Mac. Send yourself the link.', windows: 'Mac for now. Windows is coming soon.', linux: 'Mac for now. Linux is coming soon.' }[os];
-  document.querySelectorAll('[data-get-note]').forEach((e) => { e.textContent = note; e.hidden = false; });
+  window.SWEEPY_OS = os;
+  const label = { mac: 'Download for Mac', windows: 'Download for Windows', linux: 'Download for Linux' }[os];
+  const icon = { mac: '#apple', windows: '#win', linux: '#tux' }[os];
+  document.querySelectorAll('[data-os-name]').forEach((e) => (e.textContent = { mac: 'your Mac.', windows: 'your PC.', linux: 'Linux.', phone: 'your computer.' }[os]));
+  document.querySelectorAll('[data-get]').forEach((b) => {
+    if (os === 'phone') return;
+    b.lastChild.textContent = label;
+    b.querySelector('use')?.setAttribute('href', icon);
+    if (b.dataset.asset) { // the download page's big button: the file for this system (Linux has a choice, so it jumps to it)
+      if (os === 'windows') { b.dataset.asset = 'win'; b.href = document.querySelector('#windows [data-asset]').href; }
+      if (os === 'linux') { delete b.dataset.asset; b.href = '#linux'; }
+    }
+    // after a real download click: one thank-you line with the coffee link
+    if (b.dataset.asset) b.addEventListener('click', () => document.querySelectorAll('[data-thanks]').forEach((t) => { t.hidden = false; }));
+  });
+  document.querySelectorAll('.files [data-asset]').forEach((a) => a.addEventListener('click', () => document.querySelectorAll('[data-thanks]').forEach((t) => { t.hidden = false; })));
+  const note = { linux: 'Pick .deb or .rpm below.', phone: 'Sweepy runs on your computer. Send yourself the link.' }[os];
+  if (note) document.querySelectorAll('[data-get-note]').forEach((e) => { e.textContent = note; e.hidden = false; });
   if (os !== 'phone') return;
   document.querySelectorAll('[data-get]').forEach((b) => {
-    b.removeAttribute('download'); delete b.dataset.tpl; // the download page's version script leaves it alone
+    delete b.dataset.asset; // the download page's release script leaves it alone
     const url = 'https://sweepy.sh/download.html';
     b.lastChild.textContent = 'Send to my computer';
     b.addEventListener('click', async (ev) => {
       ev.preventDefault();
-      if (navigator.share) { try { return await navigator.share({ title: 'Sweepy for Mac', url }); } catch (e) { if (e.name === 'AbortError') return; } }
+      if (navigator.share) { try { return await navigator.share({ title: 'Sweepy', url }); } catch (e) { if (e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(url); b.lastChild.textContent = 'Link copied'; } catch { location.href = url; }
     });
   });

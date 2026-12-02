@@ -7,7 +7,7 @@
 <meta name="description" content="Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.">
 <link rel="canonical" href="https://sweepy.sh/privacy.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=19">
+<link rel="stylesheet" href="/site.css?v=20">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -22,7 +22,7 @@
   <span class="eyebrow">Privacy</span>
   <h1>Your scan stays on your computer</h1>
   <p class="meta">Last updated: [date]</p>
-  <p><b>Sweepy runs on your computer (Mac or Linux). Your scan, your files and your settings stay there. We don't collect usage stats, crash reports or any personal data, and there's no account.</b></p>
+  <p><b>Sweepy runs on your computer (Mac, Windows or Linux). Your scan, your files and your settings stay there. We don't collect usage stats, crash reports or any personal data, and there's no account.</b></p>
 
   <h2>What Sweepy reads</h2>
   <p>To show what uses space and memory, Sweepy reads file and folder sizes in your home folder and a few system folders, the list of running processes and open network connections, the settings files of AI coding tools (for example <code>~/.claude/settings.json</code>) and the add-ons those tools have installed. The result is saved on your Mac in <code>~/Library/Application Support/sh.sweepy.app/scan.json</code> (on Linux, <code>~/.local/share/sh.sweepy.app/scan.json</code>). It is never uploaded.</p>
@@ -30,7 +30,7 @@
   <h2>What leaves your computer, and only when you choose</h2>
   <ul>
     <li><b>AI risk checks.</b> If you ask Sweepy to check an add-on, that add-on's text goes to the AI tool you picked in Settings: your own Claude Code or Codex, or the provider you entered an API key for. Their privacy terms apply. Nothing is sent until you ask.</li>
-    <li><b>API keys</b> you enter are stored in your Mac's Keychain (on Linux, your desktop's keyring) and sent only to the provider they belong to.</li>
+    <li><b>API keys</b> you enter are stored in your Mac's Keychain (on Windows, Credential Manager; on Linux, your desktop's keyring) and sent only to the provider they belong to.</li>
     <li><b>Update check.</b> A few seconds after it opens, Sweepy asks <code>sweepy.sh</code> whether a newer version exists. The request carries nothing about you beyond what any web request does (your IP address). Turn it off in Settings → Updates.</li>
     <li><b>Server names on the Privacy page.</b> To name the company behind a network connection, Sweepy may look up who owns that IP address.</li>
   </ul>

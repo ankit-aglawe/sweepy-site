@@ -148,8 +148,9 @@ footer .wrap>span{color:var(--muted)}
 .dl-hero>p{font-size:18px;color:#ffffffde;max-width:48ch;margin:0 auto 26px}
 .btn.big{height:58px;padding:0 32px;font-size:16px}
 .req{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}.req span{background:#ffffff26;border-radius:9999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.req a{background:#ffffff26;border-radius:9999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:#fff;text-decoration:none;transition:background .15s}.req a:hover{background:#ffffff40}
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
-.plat{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'ico pill' 'txt txt';align-items:start;row-gap:16px;border-radius:22px;padding:20px 22px 22px;scroll-margin-top:96px}
+.plat{display:grid;align-content:start;grid-template-columns:auto 1fr;grid-template-areas:'ico pill' 'txt txt';align-items:start;row-gap:16px;border-radius:22px;padding:20px 22px 22px;scroll-margin-top:96px}
 .plat b{display:block;font:400 24px/1.15 var(--display)}.plat p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
 .plat>div{grid-area:txt;min-width:0}.plat .pill{grid-area:pill;justify-self:end}
 .plat-ico{grid-area:ico;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff}
@@ -169,6 +170,17 @@ footer .wrap>span{color:var(--muted)}
 .know h3{font-size:20px;margin-bottom:8px}.know p{color:var(--ink-2);margin:0;font-size:15px}
 .know pre{margin:14px 0 0;background:#17151f;color:#e7e5ef;border-radius:12px;padding:12px 14px;font:13px ui-monospace,Menlo,monospace;overflow-x:auto}
 .know code{font:13px ui-monospace,Menlo,monospace;background:var(--bg);border-radius:6px;padding:1px 5px;}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.file{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:9999px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.file:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(40,20,90,.12)}
+#windows .plat-ico{color:#0078d4}
+.os-tabs{display:inline-flex;gap:4px;background:#fff;border-radius:9999px;padding:4px;margin:0 0 18px}
+.os-tabs button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:9999px;background:none;font:700 14px inherit;color:var(--ink-2);cursor:pointer}
+.os-tabs button svg{width:18px;height:18px}
+.os-tabs button[aria-selected=true]{background:var(--purple);color:#fff}
+.steps[hidden]{display:none}
+.steps pre{margin:12px 0 0;background:#17151f;color:#e7e5ef;border-radius:12px;padding:12px 14px;font:12.5px ui-monospace,Menlo,monospace;overflow-x:auto}
+.know a{color:var(--purple)}
 @media (max-width:900px){.platforms,.steps,.know{grid-template-columns:minmax(0,1fr)}.dl .dl-hero{padding:36px 20px 32px}.dl-sec{margin-top:48px}}
 
 /* download page: the thank-you line that appears after the Download click */

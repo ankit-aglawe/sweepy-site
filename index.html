@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sweepy · Your AI coding tools, tidied up</title>
-<meta name="description" content="Sweepy finds what Claude Code, Codex, Cursor and your dev tools leave behind on your Mac: caches, old chats, forgotten servers, risky add-ons. Cleaned only when you say so.">
+<meta name="description" content="Sweepy finds what Claude Code, Codex, Cursor and your dev tools leave behind on your Mac, Windows PC or Linux machine: caches, old chats, forgotten servers, risky add-ons. Cleaned only when you say so.">
 <meta property="og:title" content="Sweepy · Your AI coding tools, tidied up">
 <meta property="og:description" content="Caches, old chats, forgotten servers and risky add-ons from your AI coding tools. Found in a minute, cleaned only when you say so.">
 <meta property="og:image" content="https://sweepy.sh/assets/shots/home.png">
@@ -18,9 +18,9 @@
  "@type": "SoftwareApplication",
  "name": "Sweepy",
  "url": "https://sweepy.sh/",
- "description": "Finds what Claude Code, Codex, Cursor and your dev tools leave behind on your Mac: caches, old chats, models, Docker data and forgotten servers. Cleaned only when you say so.",
+ "description": "Finds what Claude Code, Codex, Cursor and your dev tools leave behind on your computer: caches, old chats, models, Docker data and forgotten servers. Cleaned only when you say so.",
  "applicationCategory": "UtilitiesApplication",
- "operatingSystem": "macOS 13 or later (Apple Silicon)",
+ "operatingSystem": "macOS 13 or later (Apple Silicon), Windows 10 and 11, Linux",
  "image": "https://sweepy.sh/assets/shots/home.png",
  "downloadUrl": "https://sweepy.sh/download.html",
  "offers": {
@@ -31,7 +31,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=19">
+<link rel="stylesheet" href="/site.css?v=20">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -85,16 +85,16 @@
     <li class="t-cream"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
       <b>Nothing goes without your OK</b><span>You see the plan first. Anything you might want goes to the Trash.</span></li>
     <li class="t-mint"><span class="ic"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-      <b>Your scan stays on your Mac</b><span>No account, no tracking, no uploads.</span></li>
+      <b>Your scan stays on your computer</b><span>No account, no tracking, no uploads.</span></li>
     <li class="t-blue"><span class="ic"><svg viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></span>
       <b>Works from your terminal</b><span>Scan, clean and stop with <code>sweepy</code>, plus an MCP server for Claude Code.</span></li>
   </ul>
   <div class="cta">
     <svg class="cta-mochi" aria-hidden="true"><use href="#mochi"/></svg>
-    <h2>Give your Mac its space back.</h2>
-    <p>Free for Mac. Finds what your AI tools left behind in about a minute.</p>
+    <h2>Get your space back.</h2>
+    <p>Free for Mac, Windows and Linux. Finds what your AI tools left behind in about a minute.</p>
     <div class="get"><a class="btn yellow" data-get href="/download.html"><svg><use href="#apple"/></svg>Download for Mac</a></div>
-    <small data-get-note>Apple Silicon · macOS 13 or later · Linux and Windows soon</small>
+    <small>Mac (Apple Silicon) · Windows 10 and 11 · Linux (.deb and .rpm)</small>
   </div>
 </div></section>
 </main>
@@ -142,6 +142,6 @@
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sec.classList.add('in'); o.disconnect(); } }, { threshold: 0.15 }).observe(sec);
 })();
 const n = document.getElementById('nav'); addEventListener('scroll', () => n.classList.toggle('scrolled', scrollY > 8), { passive: true });</script>
-<script src="/os.js?v=3"></script>
+<script src="/os.js?v=4"></script>
 </body>
 </html>

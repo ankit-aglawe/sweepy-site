@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Sweepy for Mac</title>
-<meta name="description" content="Download Sweepy, free, for Apple Silicon Macs (macOS 13 or later). Linux and Windows are coming soon.">
-<meta property="og:title" content="Download Sweepy for Mac">
+<title>Download Sweepy for Mac, Windows and Linux</title>
+<meta name="description" content="Download Sweepy, free, for Mac (Apple Silicon), Windows 10 and 11, and Linux (.deb and .rpm, x86_64 and ARM).">
+<meta property="og:title" content="Download Sweepy for Mac, Windows and Linux">
 <meta property="og:image" content="https://sweepy.sh/assets/shots/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sweepy.sh/download.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=19">
+<link rel="stylesheet" href="/site.css?v=20">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -26,34 +26,58 @@
   <section class="hero-card dl-hero" id="get">
     <img class="dl-icon" src="/assets/app-icon.png" alt="" width="112" height="112">
     <span class="kicker">Version <span data-version>0.1.0</span> · Free</span>
-    <h1>Get Sweepy for <em>your Mac.</em></h1>
-    <p>One app, about 26 MB. Signed and checked by Apple, and it keeps itself up to date.</p>
-    <!-- the DMG release.sh makes: app/release/<version>/Sweepy_<version>_aarch64.dmg, uploaded to /download/ (RELEASE.md step 4) -->
-    <a class="btn yellow big" data-get data-tpl="Sweepy_{v}_aarch64.dmg" href="/download/Sweepy_0.1.0_aarch64.dmg" download><svg><use href="#apple"/></svg>Download for Mac</a>
+    <h1>Get Sweepy for <em data-os-name>your computer.</em></h1>
+    <p>One app for Mac, Windows and Linux, about 30 MB. It scans in about a minute and cleans only what you pick.</p>
+    <!-- the primary button follows your system (os.js); every file is listed below -->
+    <a class="btn yellow big" data-get data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
     <p class="get-note" data-get-note hidden></p>
     <p class="thanks" data-thanks hidden>Downloading… If Sweepy frees up space for you, <a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener">buy me a coffee ☕</a></p>
-    <div class="req"><span>Apple Silicon (M1 or later)</span><span>macOS 13 Ventura or later</span><span>Free updates</span></div>
+    <div class="req"><a href="#mac">Mac</a><a href="#windows">Windows</a><a href="#linux">Linux</a><a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>All files and checksums</a></div>
   </section>
 
-  <section class="platforms" aria-label="Platforms">
-    <div class="plat now"><span class="plat-ico"><svg><use href="#apple"/></svg></span>
-      <div><b>macOS</b><p>Apple Silicon · macOS 13 or later</p></div>
-      <span class="pill ok">Available now</span></div>
-    <div class="plat soon" id="linux"><span class="plat-ico"><svg><use href="#tux"/></svg></span>
-      <div><b>Linux</b><p>Ubuntu, Debian, Fedora, openSUSE · x86_64 and ARM</p></div>
-      <span class="pill">Coming soon</span></div>
-    <div class="plat soon" id="windows"><span class="plat-ico"><svg><use href="#win"/></svg></span>
-      <div><b>Windows</b><p>Windows 10 and 11</p></div>
-      <span class="pill">Coming soon</span></div>
+  <section class="platforms" aria-label="Downloads">
+    <div class="plat now" id="mac"><span class="plat-ico"><svg><use href="#apple"/></svg></span>
+      <div><b>macOS</b><p>Apple Silicon (M1 or later) · macOS 13 or later</p>
+        <div class="files"><a class="file" data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg">Download .dmg</a></div></div>
+      <span class="pill ok">Available</span></div>
+    <div class="plat now" id="windows"><span class="plat-ico"><svg><use href="#win"/></svg></span>
+      <div><b>Windows</b><p>Windows 10 and 11 · 64-bit</p>
+        <div class="files"><a class="file" data-asset="win" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_x64-setup.exe">Download installer (.exe)</a></div></div>
+      <span class="pill ok">Available</span></div>
+    <div class="plat now" id="linux"><span class="plat-ico"><svg><use href="#tux"/></svg></span>
+      <div><b>Linux</b><p>Ubuntu, Debian, Mint, Pop!_OS (.deb) · Fedora, openSUSE (.rpm)</p>
+        <div class="files">
+          <a class="file" data-asset="deb-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_amd64.deb">.deb · x86_64</a>
+          <a class="file" data-asset="rpm-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.x86_64.rpm">.rpm · x86_64</a>
+          <a class="file" data-asset="deb-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_arm64.deb">.deb · ARM</a>
+          <a class="file" data-asset="rpm-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.aarch64.rpm">.rpm · ARM</a></div></div>
+      <span class="pill ok">Available</span></div>
   </section>
 
-  <section class="dl-sec">
-    <p class="eyebrow">On your Mac</p>
-    <h2>Three steps, about a minute.</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><b>Open the download</b><p>Double-click <b>Sweepy_<span data-version>0.1.0</span>_aarch64.dmg</b> in your Downloads folder.</p></li>
-      <li><span class="n">2</span><b>Drag to Applications</b><p>Drag Sweepy onto the Applications folder in the window that opens, then eject the disk image.</p></li>
-      <li><span class="n">3</span><b>Say hi to Mochi</b><p>Open Sweepy. The first scan takes about a minute, then you see what your tools left behind.</p></li>
+  <section class="dl-sec" id="install">
+    <p class="eyebrow">Install</p>
+    <h2>About a minute, on any system.</h2>
+    <div class="os-tabs" role="tablist">
+      <button role="tab" data-tab="mac" aria-selected="true"><svg><use href="#apple"/></svg>Mac</button>
+      <button role="tab" data-tab="windows" aria-selected="false"><svg><use href="#win"/></svg>Windows</button>
+      <button role="tab" data-tab="linux" aria-selected="false"><svg><use href="#tux"/></svg>Linux</button>
+    </div>
+    <ol class="steps" data-panel="mac">
+      <li><span class="n">1</span><b>Drag to Applications</b><p>Open <b>Sweepy_<span data-version>0.1.0</span>_aarch64.dmg</b> and drag Sweepy onto the Applications folder.</p></li>
+      <li><span class="n">2</span><b>Allow it once</b><p>Sweepy isn't signed by Apple yet, so macOS asks the first time. Open Sweepy, then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. On macOS 13 and 14 you can also right-click Sweepy and choose <b>Open</b>.</p></li>
+      <li><span class="n">3</span><b>Say hi to Mochi</b><p>The first scan takes about a minute, then you see what your tools left behind. Nothing is removed until you say so.</p></li>
+    </ol>
+    <ol class="steps" data-panel="windows" hidden>
+      <li><span class="n">1</span><b>Run the installer</b><p>Open <b>Sweepy_<span data-version>0.1.0</span>_x64-setup.exe</b>. It installs for you only, so it doesn't ask for an administrator.</p></li>
+      <li><span class="n">2</span><b>Get past SmartScreen</b><p>Sweepy isn't code-signed yet, so Windows may say it protected your PC. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
+      <li><span class="n">3</span><b>Say hi to Mochi</b><p>Sweepy opens when setup finishes and is in the Start menu after that. The first scan takes about a minute.</p></li>
+    </ol>
+    <ol class="steps" data-panel="linux" hidden>
+      <li><span class="n">1</span><b>Pick your package</b><p><b>.deb</b> for Ubuntu, Debian and friends, <b>.rpm</b> for Fedora and openSUSE. Most PCs are <b>x86_64</b>; ARM is for Raspberry Pi-class and ARM laptops.</p></li>
+      <li><span class="n">2</span><b>Install it</b><p>Double-click it to open your software center, or in a terminal:</p>
+        <pre>sudo apt install ./Sweepy_*.deb
+sudo dnf install ./Sweepy-*.rpm</pre></li>
+      <li><span class="n">3</span><b>Say hi to Mochi</b><p>Open Sweepy from your apps. System clean-ups ask for your password in your desktop's own window; everything else runs as you.</p></li>
     </ol>
   </section>
 
@@ -61,16 +85,16 @@
     <p class="eyebrow">Good to know</p>
     <h2>Before you ask.</h2>
     <div class="know">
-      <div><h3>Full Disk Access is optional</h3>
-        <p>Everything works without it. With it, Sweepy can also measure the Trash, Mail downloads and iPhone backups. Allow it from the welcome screen or Settings, and change your mind any time in System Settings → Privacy &amp; Security.</p></div>
       <div><h3>Use it from the terminal</h3>
-        <p>In Sweepy, open <b>Settings → For you → Terminal</b>, click <b>Copy setup</b>, paste it into Terminal and open a new tab. For Claude Code or Codex, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p>
+        <p>On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code or Codex, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p>
         <pre>sweepy scan     # what's using space and memory
 sweepy clean    # pick, confirm, clean</pre></div>
       <div><h3>Updates</h3>
-        <p>Sweepy checks for a new version a few seconds after it opens and shows <b>Update and restart</b> in Settings when one is ready. Every update is signed, and Sweepy refuses one that isn't. Turn the check off in Settings → Updates.</p></div>
+        <p>On Mac and Windows, Sweepy checks a few seconds after it opens and shows <b>Update and restart</b> in Settings. Every update is signed, and Sweepy refuses one that isn't. On Linux, install the new package the same way as the first. Turn the check off in Settings → Updates.</p></div>
+      <div><h3>Why does my system warn me?</h3>
+        <p>Signing certificates from Apple and Microsoft cost money each year, and Sweepy is free. The warning only means the app isn't signed yet, not that anything was found. Every file has a SHA-256 checksum on the <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>release page</a> if you want to check your download.</p></div>
       <div><h3>Removing Sweepy</h3>
-        <p>Quit Sweepy and drag it from Applications to the Trash. To remove its saved scan too, delete <code>~/<wbr>Library/<wbr>Application Support/<wbr>sh.sweepy.app</code> and <code>~/<wbr>Library/<wbr>Caches/<wbr>sh.sweepy.app</code>.</p></div>
+        <p><b>Mac:</b> drag it from Applications to the Trash. <b>Windows:</b> Settings → Apps → Sweepy → Uninstall. <b>Linux:</b> <code>sudo apt remove sweepy</code> or <code>sudo dnf remove sweepy</code>. Its saved scan stays in your app data folder until you delete it.</p></div>
     </div>
   </section>
 </div></main>
@@ -80,15 +104,22 @@ sweepy clean    # pick, confirm, clean</pre></div>
   <span>Made for people who code with AI.</span>
   <nav><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="mailto:[contact email]">Contact</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Buy me a coffee</a></nav>
 </div></footer>
+<script src="/os.js?v=4"></script>
 <script>
 const n = document.getElementById('nav'); addEventListener('scroll', () => n.classList.toggle('scrolled', scrollY > 8), { passive: true });
-// the download link follows the newest release (the same latest.json the app checks), and the page keeps working without it
-fetch('/updates/latest.json').then((r) => r.ok && r.json()).then((j) => {
-  if (!j || !j.version) return;
-  document.querySelectorAll('[data-version]').forEach((e) => (e.textContent = j.version));
-  document.querySelectorAll('[data-tpl]').forEach((a) => (a.href = '/download/' + a.dataset.tpl.replace('{v}', j.version)));
+// install tabs
+const tab = (os) => { document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === os)); document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== os)); };
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
+if (window.SWEEPY_OS && window.SWEEPY_OS !== 'phone') tab(window.SWEEPY_OS);
+// links follow the newest GitHub release; without it the v0.1.0 links above still work
+const PICK = { mac: /aarch64\.dmg$/, win: /x64-setup\.exe$/, 'deb-x64': /amd64\.deb$/, 'deb-arm': /arm64\.deb$/, 'rpm-x64': /x86_64\.rpm$/, 'rpm-arm': /aarch64\.rpm$/ };
+fetch('https://api.github.com/repos/ankit-aglawe/sweepy/releases/latest').then((r) => r.ok && r.json()).then((j) => {
+  if (!j || !j.tag_name) return;
+  const v = j.tag_name.replace(/^v/, '');
+  document.querySelectorAll('[data-version]').forEach((e) => (e.textContent = v));
+  document.querySelectorAll('[data-asset]').forEach((a) => { const f = (j.assets || []).find((x) => PICK[a.dataset.asset]?.test(x.name)); if (f) a.href = f.browser_download_url; });
+  document.querySelectorAll('[data-release-link]').forEach((a) => (a.href = j.html_url));
 }).catch(() => {});
 </script>
-<script src="/os.js?v=3"></script>
 </body>
 </html>
