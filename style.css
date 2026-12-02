@@ -48,12 +48,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .logo{width:40px;height:40px;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;justify-content:center;align-items:center;font:20px var(--display);flex:none}
 
 /* sidebar */
-.sidebar{align-self:stretch;position:relative;width:228px;background:var(--card);border-radius:var(--r-lg);padding:16px 12px;display:flex;flex-direction:column;gap:14px;transition:width .22s ease}
+.sidebar{align-self:stretch;position:relative;width:228px;background:var(--card);border-radius:var(--r-lg);padding:16px 12px;display:flex;flex-direction:column;gap:14px} /* no width animation: labels spilled out mid-way, and every frame re-laid out the page */
 .sb-head{display:flex;align-items:center;gap:10px;padding:0 4px;height:40px}
 .sb-name{font:22px var(--display);color:var(--ink)}
 .sb-toggle{position:absolute;right:-13px;top:24px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.08);z-index:2}
-.sb-toggle svg{transition:transform .22s}
 .side-nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:20px;min-height:0;overflow-y:auto;scrollbar-width:none} /* on short windows the menu scrolls, the Storage card never squashes */
+@media (max-height:700px){html.in-app .sb-disk{display:none}} /* short windows (150% scaling, small laptops): the whole menu beats the Storage card, which repeats the hero */
 .sn-sec{font-size:9.5px;font-weight:600;color:#a3a3ad;text-transform:uppercase;letter-spacing:.09em;padding:10px 10px 2px;white-space:nowrap}
 .sn-item{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:11px;font-weight:500;font-size:13.5px;color:var(--ink-2);white-space:nowrap;position:relative}
 .sn-item:hover{background:var(--soft)}
@@ -80,19 +80,18 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .window.collapsed .sn-item[data-n]::after{content:"";position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:#f2655a}
 .window.collapsed .sb-disk{padding:6px;background:none}
 .window.collapsed .sb-clean{height:44px;font-size:18px}
+.window.collapsed .sb-clean:has(.busy-dot){font-size:0} /* while cleaning: just the spinner, not a clipped "Cleaning…" */
 
 /* content + topbar */
 .content{min-width:0;container-type:inline-size}
-.topbar{display:flex;align-items:center;gap:20px;margin:2px 0 20px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:2px 0 20px} /* wraps even where container queries miss (WebKitGTK with text scaling) */
 .hello h1{font-size:30px;font-weight:400;margin:0;letter-spacing:-.5px;white-space:nowrap;line-height:1.15}
 .hello h1 b{font-weight:700}
 .hello p{margin:2px 0 0;font-size:13px;white-space:nowrap}
 .hello p b{font-size:16px}
-.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:9999px;height:44px;padding:0 16px;color:var(--muted);min-width:0}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:9999px;height:44px;padding:0 16px;color:var(--muted);min-width:220px}
 .search input{flex:1;border:0;outline:0;font:inherit;font-size:13px;background:none;min-width:0;color:var(--ink)}
 .search{transition:box-shadow .15s}.search:focus-within{box-shadow:0 0 0 2px var(--purple-soft)!important}
-.q-kbd{font:600 11px/1 inherit;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 6px;flex:none}
-.search:focus-within .q-kbd,#q:not(:placeholder-shown)+.q-kbd{display:none}
 .me{display:flex;align-items:center;gap:10px;flex:none}
 .pill-btn{height:36px;border-radius:9999px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:6px;padding:0 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:15px}
@@ -158,7 +157,7 @@ button.see-all{border:0;width:100%}
 .tile .v{margin-top:auto;font-size:22px;font-weight:700;position:relative;z-index:1;display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
 .tile .v small{font-size:11.5px;margin-top:2px;white-space:normal;font-weight:500;color:var(--ink-2)}
 .tile.blue{background:var(--blue)}.tile.cream{background:var(--cream)}.tile.green{background:var(--green)}.tile.pink{background:var(--pink)}
-.tile.blue .v{color:#fff}.tile.blue .v small{color:#eaf6ff}
+.tile.blue .wave~.v{color:#fff}.tile.blue .wave~.v small{color:#eaf6ff} /* white only over the Docker wave; Open ports has none */
 .wave{position:absolute;inset:auto 0 0 0;height:62%;width:100%}
 .gauge{width:92px;height:50px;margin:8px auto 4px;display:block}
 a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-2px)}
@@ -360,7 +359,7 @@ details.more-list[open] summary{display:none}
 
 /* inspector side sheet */
 dialog.sheet{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(460px,100vw);border-radius:28px 0 0 28px;padding:28px;overflow:auto}
-dialog.sheet[open]{animation:slide .22s ease}
+dialog.sheet[open]{animation:slide .24s cubic-bezier(.22,1,.36,1)}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .sheet-close{position:absolute;top:20px;right:20px}
 .ins-head{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding-right:44px}
@@ -462,6 +461,9 @@ html.in-app .topbar{position:sticky;top:0;z-index:20;background:var(--bg);margin
 ::-webkit-scrollbar-thumb{background:#d6cff7;border-radius:9999px;border:3px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-thumb:hover{background:#b9adf2;background-clip:content-box}
 ::-webkit-scrollbar-corner{background:transparent}
+:root[data-theme=dark] *{scrollbar-color:#4a4466 transparent} /* Windows always shows scrollbars: a dim one on dark */
+:root[data-theme=dark] ::-webkit-scrollbar-thumb{background:#4a4466;background-clip:content-box}
+:root[data-theme=dark] ::-webkit-scrollbar-thumb:hover{background:#5f587f;background-clip:content-box}
 
 .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .cols2>.col{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -569,14 +571,14 @@ html.in-app .hero h2{font-size:34px;margin:10px 0 6px}
 html.in-app .hero p{margin-bottom:14px}
 html.in-app .disk-gauge{width:156px}
 html.in-app .tile{min-height:112px}
-html.in-app .dash .ring{width:64px;height:64px}
+html.in-app .dash .ring{width:64px;height:64px}html.in-app .dash .rings{margin-bottom:8px}
 html.in-app .dash .ring::before{-webkit-mask:radial-gradient(circle,transparent 25px,#000 26px);mask:radial-gradient(circle,transparent 25px,#000 26px)}
 html.in-app .a-kit,html.in-app .a-space,html.in-app .a-side{overflow:hidden}
 html.in-app .bars{min-height:0;padding-top:16px}
 .card-h{white-space:nowrap}
 .card-h .end{flex-shrink:0}
 @container (min-width:1041px){
-  html.in-app .dash{grid-template-rows:auto auto minmax(0,1fr) minmax(0,1fr)}
+  html.in-app .dash{grid-template-rows:min-content min-content minmax(172px,1fr) minmax(min-content,1fr)} /* nothing cut off: AI Toolkit always fits its rings and notices (the Installed line shows when there's room), Space by Type its whole legend; a short window scrolls instead. Biggest Items and Running Now span the flexible rows, so their long lists don't count */
   html.in-app .a-side .hero-img{min-height:90px}
 }
 
@@ -838,7 +840,7 @@ select.set-in:hover{color:var(--ink)}
 html,body,html.in-app .content{overscroll-behavior:none}
 .content.scrolling *{pointer-events:none}
 /* dialogs and toasts fade in instead of popping */
-dialog[open]:not(.sheet){animation:pop .16s ease-out}
+dialog[open]:not(.sheet){animation:pop .18s cubic-bezier(.22,1,.36,1)}
 dialog[open]::backdrop{animation:fade .16s ease-out}
 .toast:not([hidden]){animation:toastin .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}}

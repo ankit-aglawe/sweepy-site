@@ -2,13 +2,14 @@
 // Phones get a share-the-link button instead. window.SWEEPY_OS tells the download page which install steps to show.
 // ponytail: user-agent sniffing; good enough for a label.
 (() => {
+  const T = (s) => window.SWEEPY_T?.[s] || s; // the language pages (tools/build-lang.mjs) set SWEEPY_T
   const ua = navigator.userAgent;
   const os = /iPhone|iPad|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'phone' // iPadOS says "Macintosh"
     : /Windows/.test(ua) ? 'windows' : /Linux|CrOS|X11/.test(ua) && !/Mac/.test(ua) ? 'linux' : 'mac';
   window.SWEEPY_OS = os;
-  const label = { mac: 'Download for Mac', windows: 'Download for Windows', linux: 'Download for Linux' }[os];
+  const label = T({ mac: 'Download for Mac', windows: 'Download for Windows', linux: 'Download for Linux' }[os]);
   const icon = { mac: '#apple', windows: '#win', linux: '#tux' }[os];
-  document.querySelectorAll('[data-os-name]').forEach((e) => (e.textContent = { mac: 'your Mac.', windows: 'your PC.', linux: 'Linux.', phone: 'your computer.' }[os]));
+  document.querySelectorAll('[data-os-name]').forEach((e) => (e.textContent = T({ mac: 'your Mac.', windows: 'your PC.', linux: 'Linux.', phone: 'your computer.' }[os])));
   document.querySelectorAll('[data-get]').forEach((b) => {
     if (os === 'phone') return;
     b.lastChild.textContent = label;
@@ -21,17 +22,17 @@
     if (b.dataset.asset) b.addEventListener('click', () => document.querySelectorAll('[data-thanks]').forEach((t) => { t.hidden = false; }));
   });
   document.querySelectorAll('.files [data-asset]').forEach((a) => a.addEventListener('click', () => document.querySelectorAll('[data-thanks]').forEach((t) => { t.hidden = false; })));
-  const note = { linux: 'Pick .deb or .rpm below.', phone: 'Sweepy runs on your computer. Send yourself the link.' }[os];
+  const note = T({ linux: 'Pick .deb or .rpm below.', phone: 'Sweepy runs on your computer. Send yourself the link.' }[os] || '');
   if (note) document.querySelectorAll('[data-get-note]').forEach((e) => { e.textContent = note; e.hidden = false; });
   if (os !== 'phone') return;
   document.querySelectorAll('[data-get]').forEach((b) => {
     delete b.dataset.asset; // the download page's release script leaves it alone
-    const url = 'https://sweepy.sh/download.html';
-    b.lastChild.textContent = 'Send to my computer';
+    const lang = document.documentElement.lang, url = `https://sweepy.sh${lang === 'en' ? '' : '/' + lang}/download.html`;
+    b.lastChild.textContent = T('Send to my computer');
     b.addEventListener('click', async (ev) => {
       ev.preventDefault();
       if (navigator.share) { try { return await navigator.share({ title: 'Sweepy', url }); } catch (e) { if (e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(url); b.lastChild.textContent = 'Link copied'; } catch { location.href = url; }
+      try { await navigator.clipboard.writeText(url); b.lastChild.textContent = T('Link copied'); } catch { location.href = url; }
     });
   });
 })();

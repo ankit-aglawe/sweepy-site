@@ -6,6 +6,16 @@
 <title>Privacy · Sweepy</title>
 <meta name="description" content="Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.">
 <link rel="canonical" href="https://sweepy.sh/privacy.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="en" href="https://sweepy.sh/privacy.html">
+<link rel="alternate" hreflang="es" href="https://sweepy.sh/es/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://sweepy.sh/fr/privacy.html">
+<link rel="alternate" hreflang="de" href="https://sweepy.sh/de/privacy.html">
+<link rel="alternate" hreflang="ja" href="https://sweepy.sh/ja/privacy.html">
+<link rel="alternate" hreflang="zh" href="https://sweepy.sh/zh/privacy.html">
+<link rel="alternate" hreflang="ko" href="https://sweepy.sh/ko/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://sweepy.sh/privacy.html">
+<!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/site.css?v=20">
 </head>
@@ -29,9 +39,9 @@
 
   <h2>What leaves your computer, and only when you choose</h2>
   <ul>
-    <li><b>AI risk checks.</b> If you ask Sweepy to check an add-on, that add-on's text goes to the AI tool you picked in Settings: your own Claude Code or Codex, or the provider you entered an API key for. Their privacy terms apply. Nothing is sent until you ask.</li>
+    <li><b>Risk scans.</b> Skills, plugins and agents are scanned on your computer by SkillSpector, an open-source scanner from NVIDIA, when you have it installed. It sends out only the names of the packages an add-on uses, to check them on <code>osv.dev</code>. If you ask for an AI review (always for MCP servers), the add-on’s text goes to the AI tool you picked in Settings: your own Claude Code or Codex, or the provider you entered an API key for. Their privacy terms apply. Nothing is sent until you ask.</li>
     <li><b>API keys</b> you enter are stored in your Mac's Keychain (on Windows, Credential Manager; on Linux, your desktop's keyring) and sent only to the provider they belong to.</li>
-    <li><b>Update check.</b> A few seconds after it opens, Sweepy asks <code>sweepy.sh</code> whether a newer version exists. The request carries nothing about you beyond what any web request does (your IP address). Turn it off in Settings → Updates.</li>
+    <li><b>Update check.</b> A few seconds after it opens, Sweepy asks GitHub, where its releases live, whether a newer version exists. The request carries nothing about you beyond what any web request does (your IP address). Turn it off in Settings → Updates.</li>
     <li><b>Server names on the Privacy page.</b> To name the company behind a network connection, Sweepy may look up who owns that IP address.</li>
   </ul>
 
@@ -48,7 +58,7 @@
 <footer><div class="wrap">
   <a class="brand foot-brand" href="/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
   <span>Made for people who code with AI.</span>
-  <nav><a href="/">Home</a><a href="/download.html">Download</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Buy me a coffee</a></nav>
+  <nav><a href="/">Home</a><a href="/download.html">Download</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Buy me a coffee</a></nav><!-- langs --><label class="lang-pick"><span class="sr">Language</span><select onchange="location.href=this.value" aria-label="Language"><option value="/privacy.html" selected>English</option><option value="/es/privacy.html">Español</option><option value="/fr/privacy.html">Français</option><option value="/de/privacy.html">Deutsch</option><option value="/ja/privacy.html">日本語</option><option value="/zh/privacy.html">简体中文</option><option value="/ko/privacy.html">한국어</option></select></label><!-- /langs -->
 </div></footer>
 <script>const n = document.getElementById('nav'); addEventListener('scroll', () => n.classList.toggle('scrolled', scrollY > 8), { passive: true });</script>
 </body>

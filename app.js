@@ -3,15 +3,29 @@ const APP = window.__TAURI__ ? window.__TAURI__.core : null; // set inside the M
 // theme: System follows macOS, Light/Dark pin it
 const THEME_MQ = matchMedia('(prefers-color-scheme: dark)');
 const theme = () => { try { return localStorage.getItem('sweepy-theme') || 'system'; } catch { return 'system'; } };
-const applyTheme = () => { const t = theme(); document.documentElement.dataset.theme = t === 'system' ? (THEME_MQ.matches ? 'dark' : 'light') : t; };
+const applyTheme = () => { const t = theme(); document.documentElement.dataset.theme = t === 'system' ? (THEME_MQ.matches ? 'dark' : 'light') : t;
+  window.__TAURI__?.window?.getCurrentWindow().setTheme(t === 'system' ? null : t).catch(() => {}); }; // the window's own title bar (Linux, Windows) follows too
 applyTheme(); THEME_MQ.addEventListener('change', applyTheme);
 // language: System picks the Mac's language if Sweepy has it, else English
-const LANGS = [['system', 'System'], ['en', 'English'], ['es', 'Español · Spanish'], ['fr', 'Français · French'], ['de', 'Deutsch · German'], ['ja', '日本語 · Japanese'], ['ko', '한국어 · Korean'], ['zh', '简体中文 · Chinese'], ['hi', 'हिन्दी · Hindi']];
+const LANGS = [['system', 'System'], ['en', 'English'], ['es', 'Español · Spanish'], ['fr', 'Français · French'], ['de', 'Deutsch · German'], ['ja', '日本語 · Japanese'], ['ko', '한국어 · Korean'], ['zh', '简体中文 · Chinese']];
 const langPref = () => { try { return localStorage.getItem('sweepy-lang') || 'system'; } catch { return 'system'; } };
 const LANG_I = (() => { const p = langPref(), l = p === 'system' ? (navigator.language || 'en').slice(0, 2) : p; return (window.I18N_LANGS || []).indexOf(l); })();
 document.documentElement.lang = LANG_I < 0 ? 'en' : window.I18N_LANGS[LANG_I];
 // one English string -> current language (keeps leading/trailing marks like "⚠ " or " ▾"); null if none
-const t = (s) => { if (LANG_I < 0 || !s) return null; const m = s.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/su), v = m && window.I18N[m[2]]?.[LANG_I]; return v ? m[1] + v + m[3] : null; };
+// Numbers and sizes become {n} ("of 3 selected" -> "of {n} selected"), and "A · B" is translated part by part.
+const NUM = /\d+(?:\.\d+)?(?: ?[KMGT]?B\b)?|\b[KMGT]?B\b/g;
+const t = (s) => {
+  if (LANG_I < 0 || !s) return null;
+  const L = (k) => window.I18N[k]?.[LANG_I];
+  const fill = (x) => { const nums = x.match(NUM), k = nums && L(x.replace(NUM, '{n}')); let i = 0; return k ? k.replace(/\{n\}/g, () => nums[i++]) : null; };
+  const x = s.trim(), whole = L(x) || fill(x); // whole first: "12d ago", "Checking…"
+  if (whole) return s.replace(x, () => whole);
+  const m = s.match(/^([^\p{L}]*)(.*?)([^\p{L}]*)$/su), core = m?.[2];
+  if (!core) return null;
+  let v = L(core) || fill(core);
+  if (!v && core.includes(' · ')) { const parts = core.split(' · '), tr = parts.map((p) => t(p) || p); if (tr.some((p, i) => p !== parts[i])) v = tr.join(' · '); }
+  return v ? m[1] + v + m[3] : null;
+};
 // ponytail: translates finished text after each render, not at each call site. Item names, paths and sentences
 // built from scan data stay English. Upgrade path if that matters: wrap strings in t() where they are written.
 const LINUX = document.documentElement.classList.contains('linux'); // set by boot.js in the Linux app
@@ -217,9 +231,9 @@ function home() {
     ${D.installed ? `<a class="tile blue" href="#docker"><h4>Docker</h4><svg class="wave" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 20C40 0 60 40 100 22s70-10 100 6v52H0z" style="fill:var(--wave)" stroke="none"/></svg>
       <div class="v">${D.running ? runningC + ' running' : D.state === 'busy' ? 'Busy' : 'Off'}<small>${D.running ? D.containers.length + ' containers · ' + fmt(dfSize) + ' in Docker' : dockerOff()}</small></div></a>`
     : `<a class="tile blue" href="#processes/ports"><h4>Open ports</h4><div class="v">${S.ports.length}<small>apps listening for connections</small></div></a>`}
-    <a class="tile green" href="#processes"><h4>Dev tools running</h4><svg class="pulse" viewBox="0 0 160 34"><path d="M0 18h40l6-12 8 24 6-18 5 6h25l6-14 8 22 5-8h51"/></svg><div class="v">${devProcs}<small>${forgotten.length ? forgotten.length + ' up over a day' : procs.length + ' processes in all'}</small></div></a>
+    <a class="tile green" href="#processes"><h4>Dev tools running</h4><svg class="pulse" viewBox="0 0 160 34"><path d="M0 18h40l6-12 8 24 6-18 5 6h25l6-14 8 22 5-8h51"/></svg><div class="v">${devProcs}<small>${forgotten.length ? forgotten.length + ' up over a day' : procs.length + (procs.length === 1 ? ' process in all' : ' processes in all')}</small></div></a>
     <a class="tile pink" href="#caches"><h4>AI caches</h4>${gauge(allTotal ? (aiCache / allTotal) * 100 : 0, '#ff5b6e', '#ffa3ae')}<div class="v">${fmt(aiCache)}<small>models + chat history</small></div></a>
-    <a class="tile cream" href="#skills"><h4>AI add-ons</h4><div class="v">${S.ai.skills.length} skills<small>${S.ai.mcp.length} MCP · ${S.ai.plugins.length} plugins</small></div></a></div>`;
+    <a class="tile cream" href="#skills"><h4>AI add-ons</h4><div class="v">${S.ai.skills.length} ${S.ai.skills.length === 1 ? 'skill' : 'skills'}<small>${S.ai.mcp.length} MCP · ${S.ai.plugins.length} ${S.ai.plugins.length === 1 ? 'plugin' : 'plugins'}</small></div></a></div>`;
 
   const top = cleanables.filter((c) => bigFilter === 'all' || c.level === bigFilter).slice(0, 7);
   // view only: each row opens the tab where it can be cleaned (with its notes and the rest of its group)
@@ -253,7 +267,7 @@ function home() {
   const side = big ? `<aside class="card side a-side"><div class="hero-img t-${TINT[big.group] || 'purple'}"><span class="hero-chip">${EMO[big.group] || ''} ${esc(big.group)}</span><span class="big-size">${fmt(big.bytes).replace(' ', '<small>')}</small></span><span class="hero-share">${Math.round((big.bytes / (allTotal || 1)) * 100)}% of everything found</span></div>
       <h2>${esc(big.name)}</h2><p>${esc(big.note || big.path || '')}</p>
       <div class="chips"><span class="tag green">${esc(big.group)}</span><span class="tag">◉ ${fmt(big.bytes)}</span>${levelTag(big) || lvl(big.level)}</div>
-      <a class="btn ghost" href="#${whereIs(big)}">Open in ${esc(big.group)} ${svg('arrow', 13)}</a></aside>`
+      <a class="btn ghost" href="#${whereIs(big)}">Open in <span>${esc(big.group)}</span> ${svg('arrow', 13)}</a></aside>`
     : `<aside class="card side a-side"><div class="hero-img"><span class="big-size">0<small>GB</small></span></div><h2>All tidy!</h2><p>Nothing big found.</p></aside>`;
 
   const parts = { hero, side, stats,
@@ -463,7 +477,7 @@ function aiView() {
     <section class="card">
       <div class="toolbar"><h2 class="ai-title">${(AI_PAGES.find(([, , k]) => k === kSel) || [, 'Everything'])[1]} <small>${items.length}</small></h2>
         <div class="tool-end"><label class="switch"><input type="checkbox" id="only-issues" ${onlyIssues ? 'checked' : ''}><span></span>Only things that need a look</label>
-        <button class="btn yellow sm" data-scanall>🛡 Scan all for risks (${items.filter((x) => !aiResults()[x.id]).length})</button></div></div>
+        ${(() => { const left = items.filter((x) => !aiResults()[x.id]); return `<button class="btn yellow sm" data-scanall>🛡 ${left.length && left.every((x) => scannerFor(x)?.mode === 'skillspector') ? 'Scan all with SkillSpector' : 'Scan all for risks'} (${left.length})</button>`; })()}</div></div>
       ${rowsHtml ? `<ul class="list ilist">${rowsHtml}</ul>` : empty('✨', onlyIssues ? 'Nothing here needs a look.' : 'Nothing installed here yet.')}
     </section>`;
 }
@@ -474,7 +488,33 @@ const shHome = (p) => p.startsWith('~/') ? `"$HOME"${shq(p.slice(1))}` : shq(p);
 const removeCmd = (x) => x.removeCmd || ''; // built by the scan from x.remove, with safe quoting
 const revealCmd = (x) => x.reveal ? `open -R ${shq(x.reveal.path)}` : '';
 // ---------- on-demand AI safety check (needs Claude Code, Codex or your own API key) ----------
-const AI_LABEL = { claude: 'Claude Code', codex: 'Codex', key: 'API key' };
+const AI_LABEL = { skillspector: 'SkillSpector', claude: 'Claude Code', codex: 'Codex', key: 'API key' };
+// "Your own API key": a preset fills in the address (aikey.rs keeps the list); Other takes any OpenAI-compatible one
+const PROVIDERS = [['anthropic', 'Anthropic'], ['openai', 'OpenAI'], ['openrouter', 'OpenRouter'], ['gemini', 'Google Gemini'], ['kimi', 'Kimi (Moonshot)'], ['deepseek', 'DeepSeek'], ['groq', 'Groq'], ['mistral', 'Mistral'], ['xai', 'xAI (Grok)'], ['ollama', 'Ollama (this computer)'], ['custom', 'Other (OpenAI-compatible)']];
+const aiName = (c) => (c.mode !== 'key' ? AI_LABEL[c.mode] : `${c.provider === 'custom' ? String(c.base || '').replace(/^https?:\/\/([^/]+).*$/, '$1') : PROVIDERS.find(([v]) => v === c.provider)?.[1] || 'API'} · ${c.model}`);
+// Two kinds of scanner. NVIDIA SkillSpector (optional, free, no AI) scans skills, plugins and agents whenever it's
+// installed. The AI tool picked in Settings (Claude Code, Codex or an API key) scans MCP servers, add-ons when
+// SkillSpector isn't there, and gives a second opinion on request. ST: what's installed and signed in.
+let ST = {}, SS = false;
+const checkST = () => APP?.invoke('scanner_status').then((v) => { const was = JSON.stringify(ST); ST = v || {}; SS = !!ST.skillspector; if (JSON.stringify(ST) !== was && current) render(); }, () => {});
+checkST(); // again each time Settings opens: installed or signed in meanwhile
+const SS_INSTALL = 'uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git';
+const SS_MCP = 'MCP servers are checked by an AI tool: pick Claude Code, Codex or an API key under Settings → AI review.';
+// its JSON report -> Sweepy's verdict. Partial scans are common (a dangling link in a doc, a file too complex to follow),
+// so no findings reads as safe with a note, never as a risk; anything it flags is caution or worse.
+const SS_RANK = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+function ssVerdict(rep) {
+  const ra = rep.risk_assessment || {}, done = rep.analysis_completeness || {}, issues = rep.issues || [];
+  const groups = new Map();
+  for (const i of issues) { const g = groups.get(i.pattern) || { n: 0, sev: i.severity, at: i.location?.file + (i.location?.start_line ? ':' + i.location.start_line : '') }; g.n++; groups.set(i.pattern, g); }
+  const reasons = [...groups].sort((a, b) => (SS_RANK[a[1].sev] ?? 9) - (SS_RANK[b[1].sev] ?? 9) || b[1].n - a[1].n)
+    .map(([pat, g]) => `${pat}${g.n > 1 ? ` (${g.n}×)` : ''} · ${g.at}`);
+  if (done.is_complete === false) reasons.push('Some files could not be read fully, so parts of it were not checked');
+  const verdict = ra.recommendation === 'DO_NOT_INSTALL' ? 'unsafe' : issues.length ? 'caution' : 'safe';
+  const summary = verdict === 'unsafe' ? `SkillSpector scored it ${ra.score}/100 and advises against keeping it unless you trust where it came from.`
+    : verdict === 'safe' ? 'SkillSpector found no risky patterns.' : `SkillSpector scored it ${ra.score ?? 0}/100: worth a look before you keep relying on it.`;
+  return { verdict, summary, reasons };
+}
 // which risk scanner to use. Never holds an API key: in the app the key lives in the Keychain (see aikey.rs).
 const aiConf = () => {
   let c; try { c = JSON.parse(localStorage.getItem('sweepy-ai')); } catch { return null; }
@@ -483,22 +523,25 @@ const aiConf = () => {
     try { localStorage.setItem('sweepy-ai', JSON.stringify(c)); } catch {}
     if (APP) APP.invoke('ai_key_save', { provider: c.provider || 'anthropic', key: old }).catch(() => {});
   }
-  return c && (c.mode !== 'key' || APP) ? c : null; // the website has no API-key mode
+  return c && c.mode !== 'skillspector' && (c.mode !== 'key' || APP) ? c : null; // the website has no API-key mode
 };
+// which scanner "Scan for risks" uses on x: SkillSpector for an add-on with files, unless an AI review is asked for
+const scannerFor = (x, ai = false) => (!ai && SS && x?.path ? { mode: 'skillspector' } : aiConf());
 const aiResults = () => { try { return JSON.parse(localStorage.getItem('sweepy-ai-results')) || {}; } catch { return {}; } };
 const VERDICT = { safe: ['green', '✓ No risks found'], caution: ['orange', '! Some risk'], unsafe: ['red', '⚠ High risk'] };
-const aiTag = (x) => { const r = aiResults()[x.id]; return r ? `<span class="tag ${VERDICT[r.verdict]?.[0] || ''}" title="Risk scan result">${VERDICT[r.verdict]?.[1] || r.verdict}</span>` : ''; };
+// the shield marks a risk scan's verdict, next to the file check's own tag; the tooltip says who scanned it
+const aiTag = (x) => { const r = aiResults()[x.id]; return r ? `<span class="tag ${VERDICT[r.verdict]?.[0] || ''}" title="Risk scan by ${esc(r.by)}">🛡 ${(VERDICT[r.verdict]?.[1] || r.verdict).replace(/^\S+ /, '')}</span>` : ''; };
 let pendingCheck = null;
 const promptFor = (x, withContent) => `You are checking an add-on for an AI coding assistant before a non-technical person keeps it installed. It is a ${KGLYPH[x.kind][3]} named "${x.name}" for ${HNAME[x.harness] || x.harness}. ` +
   `Look for: deleting or changing files outside its job, running downloaded code, sending data to the internet, reading passwords, keys or other secrets, hidden instructions that try to take over the AI (prompt injection), and asking for more access than it needs. ` +
   `Reply ONLY with JSON: {"verdict":"safe|caution|unsafe","summary":"one plain sentence a non-coder understands","reasons":["short plain reasons"]}` + (withContent ? `\n\nIts content:\n${x.text || x.description || ''}` : '');
 function aiBlock(x) {
-  const r = aiResults()[x.id], conf = aiConf();
+  const r = aiResults()[x.id], conf = scannerFor(x), ai = aiConf();
   if (r) {
     const [c, l] = VERDICT[r.verdict] || ['', r.verdict];
-    return `<div class="ai-res ${c}"><div class="ai-res-h"><b>Risk scan: ${l.replace(/^\S+ /, '')}</b><small>by ${esc(r.by)} · ${new Date(r.at).toLocaleDateString()}</small></div>
+    return `<div class="ai-res ${c}"><div class="ai-res-h"><b><span>Risk scan:</span> <span>${l.replace(/^\S+ /, '')}</span></b><small><span>by</span> ${esc(r.by)} · ${new Date(r.at).toLocaleDateString(document.documentElement.lang)}</small></div>
       <p>${esc(r.summary)}</p>${r.reasons?.length ? `<ul>${r.reasons.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      <button class="link-btn" data-aicheck="${esc(x.id)}">Scan again</button></div>`;
+      <button class="link-btn" data-aicheck="${esc(x.id)}">Scan again</button>${r.by === 'SkillSpector' && ai ? ` · <button class="link-btn" data-aicheck="${esc(x.id)}" data-ai>Ask <span>${esc(aiName(ai))}</span> for a second opinion</button>` : ''}</div>`;
   }
   if (conf && conf.mode !== 'key' && pendingCheck === x.id && !APP) {
     const dir = x.path ? `cd ${shHome(x.path.replace(/\/[^/]+\.md$/, ''))} && ` : '';
@@ -507,51 +550,57 @@ function aiBlock(x) {
     return `<div class="ai-box"><b>Run this in Terminal to check with ${AI_LABEL[conf.mode]}</b><p>It uses your ${conf.mode === 'claude' ? 'Claude' : 'ChatGPT'} plan. ${AI_LABEL[conf.mode]} reads the files and answers right there.</p>
       <pre>${esc(cmd)}</pre><button class="btn yellow" data-cmd="${esc(cmd)}">Copy command</button> <button class="link-btn" data-connect>Use a different scanner</button></div>`;
   }
-  return `<button class="btn ai-btn" data-aicheck="${esc(x.id)}">🛡 Scan for risks</button>${conf ? `<p class="scan-by">Scans with ${esc(AI_LABEL[conf.mode])} · <button class="link-btn" data-connect>change</button></p>` : ''}`;
+  // SkillSpector named on the button: who checks it is the point. Its name only, never NVIDIA's logo (no trademark rights)
+  if (conf?.mode === 'skillspector') return `<button class="btn ai-btn" data-aicheck="${esc(x.id)}">🛡 Scan with SkillSpector</button><p class="scan-by">Open-source checks from NVIDIA · free, no AI</p>`;
+  return `<button class="btn ai-btn" data-aicheck="${esc(x.id)}">🛡 Scan for risks</button>${conf ? `<p class="scan-by">Scans with <span>${esc(aiName(conf))}</span> · <button class="link-btn" data-connect>change</button></p>` : ''}`;
 }
 // one risk scan: asks the chosen scanner, saves and returns the verdict
 async function scanOne(x, conf) {
-  let text;
-  if (conf.mode !== 'key') {
+  let text, out;
+  if (conf.mode === 'skillspector') {
+    if (!x.path) throw new Error(SS_MCP);
+    out = ssVerdict(JSON.parse(await APP.invoke('skillspector_scan', { path: x.path })));
+  } else if (conf.mode !== 'key') {
     if (!APP) throw new Error('Claude Code and Codex scans run in the Sweepy Mac app.');
     text = await APP.invoke('ai_review', { tool: conf.mode, dir: x.path ? x.path.replace(/\/[^/]+\.md$/, '') : null, prompt: promptFor(x, !x.path) });
   } else {
     // the app sends the request itself with the key from the Keychain; this page never sees the key
-    text = await APP.invoke('ai_key_review', { provider: conf.provider, model: conf.model, prompt: promptFor(x, true) });
+    text = await APP.invoke('ai_key_review', { provider: conf.provider, base: conf.base || null, model: conf.model, prompt: promptFor(x, true) });
   }
-  const out = JSON.parse((text || '').match(/\{[\s\S]*\}/)?.[0] || '{}');
+  out = out || JSON.parse((text || '').match(/\{[\s\S]*\}/)?.[0] || '{}');
   if (!VERDICT[out.verdict]) throw new Error('The scanner gave an answer Sweepy could not read.');
   const all = aiResults();
-  all[x.id] = { verdict: out.verdict, summary: String(out.summary || ''), reasons: (out.reasons || []).map(String).slice(0, 6), by: conf.mode === 'key' ? conf.model : AI_LABEL[conf.mode], at: Date.now() };
+  all[x.id] = { verdict: out.verdict, summary: String(out.summary || ''), reasons: (out.reasons || []).map(String).slice(0, 6), by: aiName(conf), at: Date.now() };
   localStorage.setItem('sweepy-ai-results', JSON.stringify(all));
   return all[x.id];
 }
-async function runCheck(id) {
-  const x = AI_BY_ID.get(id), conf = aiConf();
-  if (!conf) { pendingCheck = id; return pickScanner(); }
+async function runCheck(id, ai = false) {
+  const x = AI_BY_ID.get(id), conf = scannerFor(x, ai);
   pendingCheck = id;
-  const block = $('#ai-block');
-  if (conf.mode !== 'key' && !APP) { block.innerHTML = aiBlock(x); return; }
-  block.innerHTML = `<div class="ai-box"><b>Scanning for risks…</b><p>Reading its files with ${esc(conf.mode === 'key' ? conf.model : AI_LABEL[conf.mode])}. This takes under a minute.</p></div>`;
-  try { await scanOne(x, conf); pendingCheck = null; block.innerHTML = aiBlock(x); }
-  catch (err) { block.innerHTML = `<div class="ai-box red"><b>The scan didn't work</b><p>${esc(err.message)}</p><button class="link-btn" data-connect>Check the risk scan setup</button></div>`; }
+  if (!conf) { if (!x.path && SS) toast(SS_MCP); else toast('Pick an AI tool first'); return openSettings(); } // after picking one, it runs
+  const block = $('#ai-block'), show = (h) => { block.innerHTML = h; translate(block); }; // drawn after the page was translated
+  if (conf.mode !== 'key' && !APP) return show(aiBlock(x));
+  show(`<div class="ai-box"><b>Scanning for risks…</b><p>Reading its files with <span>${esc(aiName(conf))}</span>. This takes under a minute.</p></div>`);
+  try { await scanOne(x, conf); pendingCheck = null; show(aiBlock(x)); }
+  catch (err) { show(`<div class="ai-box red"><b>The scan didn’t work</b><p>${esc(err.message)}</p><button class="link-btn" data-connect>Check the risk scan setup</button></div>`); }
 }
 // scan every item in the current list, one after another, in the corner card; skips ones already scanned
 let shownItems = [], scanStop = false, pendingAll = false;
 async function scanAll() {
-  const conf = aiConf();
-  if (!conf) { pendingAll = true; return pickScanner(); }
-  const todo = shownItems.filter((x) => !aiResults()[x.id]);
-  if (!todo.length) return toast('Everything in this list is already scanned.');
-  if (conf.mode !== 'key' && !APP) return toast('Claude Code and Codex scans run in the Sweepy Mac app.');
+  const left = shownItems.filter((x) => !aiResults()[x.id]), todo = left.filter((x) => scannerFor(x));
+  if (!left.length) return toast('Everything in this list is already scanned.');
+  if (!todo.length) { pendingAll = true; return pickScanner(); } // nothing can scan these yet (MCP servers need an AI tool)
+  if (!APP && todo.some((x) => scannerFor(x).mode !== 'key')) return toast('Claude Code and Codex scans run in the Sweepy Mac app.');
   const ov = $('#progress'), bar = $('#pg-fill'), txt = $('#pg-text'), ttl = $('#pg-title'), stop = $('#pg-stop');
-  scanStop = false; ov.hidden = false; stop.hidden = false; ttl.textContent = 'Scanning for risks…';
+  // say what's being scanned: the card stays up while you move to another page
+  const kinds = [...new Set(todo.map((x) => x.kind))], what = kinds.length === 1 ? { skill: 'skills', mcp: 'MCP servers', plugin: 'plugins', agent: 'agents' }[kinds[0]] || 'add-ons' : 'add-ons';
+  scanStop = false; ov.hidden = false; stop.hidden = false; ttl.textContent = ow(t(`Scanning ${what} for risks…`) || `Scanning ${what} for risks…`);
   let risky = 0, failed = 0, done = 0;
   for (const x of todo) {
     if (scanStop) break;
     txt.textContent = `${done + 1} of ${todo.length} · ${x.name}`;
     bar.style.width = `${(done / todo.length) * 100}%`;
-    try { const r = await scanOne(x, conf); if (r.verdict !== 'safe') risky++; } catch { failed++; }
+    try { const r = await scanOne(x, scannerFor(x)); if (r.verdict !== 'safe') risky++; } catch { failed++; }
     done++;
     if (isAiPage(current)) { const keep = $('.content')?.scrollTop; render(); if (keep) $('.content').scrollTop = keep; }
   }
@@ -559,6 +608,7 @@ async function scanAll() {
   ttl.textContent = `Scanned ${done - failed} ${done - failed === 1 ? 'item' : 'items'}`;
   txt.textContent = risky ? `${risky} with risks · open them to see why` : 'No risks found';
   if (failed) txt.textContent += ` · ${failed} couldn't be scanned`;
+  if (left.length > todo.length) txt.textContent += ` · ${left.length - todo.length} need an AI tool (Settings)`;
   setTimeout(() => (ov.hidden = true), 5000);
 }
 // ---------- item page: full page for a skill / MCP server / plugin, with its file rendered and editable ----------
@@ -740,7 +790,7 @@ function openSession(x) {
   const oldest = Math.max(0, ...list.map((p) => p.secs || 0)), owner = list.find((p) => p.pid === x.owner);
   const started = new Date(new Date(S.scannedAt).getTime() - (owner?.secs || oldest) * 1000);
   const folder = owner?.cwd || list.find((p) => p.cwd)?.cwd, wt = list.find((p) => p.worktree)?.worktree;
-  const facts = [['Tool', x.tool], ['Status', closed ? (unknown ? 'Parent exited' : 'Closed') : 'Open'], ['Chat', ses.title || owner?.task], ['Started', `${started.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })} (${ago(owner?.secs || oldest)} ago)`],
+  const facts = [['Tool', x.tool], ['Status', closed ? (unknown ? 'Parent exited' : 'Closed') : 'Open'], ['Chat', ses.title || owner?.task], ['Started', `${started.toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' })} (${ago(owner?.secs || oldest)} ago)`],
     ['Folder', folder], ['Worktree', wt], ['Ports', (x.ports || []).map((p) => ':' + p).join(' ')], ['Memory', fmt(x.rss)], ['Processes', String(list.length)], ['Session', ses.id]].filter(([, v]) => v);
   const why = !closed ? ['green', 'Open', `${x.tool} is still running this session. Stop a single process only if you know it isn't needed; close ${x.tool} itself from its own window.`]
     : ['orange', unknown ? 'Leftover (unknown tool)' : 'Closed', x.note || ''];
@@ -769,7 +819,7 @@ function processesView(sub) {
   if (cur[1] === 'ports') {
     const owners = [...new Map(S.ports.map((p) => [p.pid, p])).values()]; // one row per app, all its ports together
     const rows = owners.map((o) => { const mine = S.ports.filter((p) => p.pid === o.pid).map((p) => ':' + p.port);
-      return row({ id: 'port-' + o.pid, name: `${mine.join(' ')} · ${o.name}` }, { emo: '🔌', check: false, sub: o.cmd || `PID ${o.pid}`,
+      return row({ id: 'port-' + o.pid, name: `${mine.join(' ')} · ${o.name}` }, { emo: '🔌', check: false, sub: o.cmd || (o.pid ? `PID ${o.pid}` : 'Run by the system, not your account'),
         right: (S.ports.some((p) => p.pid === o.pid && p.network) ? '<span class="tag orange" title="Other devices on your network can reach it, not just this Mac">Open to network</span>' : '') + (o.action ? copyBtn(o.action, 'Stop') : '<span class="tag" title="Part of macOS (AirPlay, Handoff…). Sweepy leaves it alone.">macOS</span>') }); }).join('');
     return bar + stats + card(`Open Ports <small>${S.ports.length}</small>`, rows ? `<ul class="list">${rows}</ul>` : empty('🔒', 'No open ports'), { icon: '🔌' });
   }
@@ -871,7 +921,7 @@ function renderPage() {
   // pinned tabs/filters sit right under the pinned top bar
   document.documentElement.style.setProperty('--top-h', ($('.topbar')?.offsetHeight || 0) + 'px');
 }
-const toast = (msg) => { const el = $('#toast'); el.textContent = ow(t(msg) || msg); el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); };
+const toast = (msg) => { const el = $('#toast'); el.textContent = ow(t(msg) || msg); el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), Math.max(2600, el.textContent.length * 55)); };
 // what each level means, in one line under the summary tiles (and in full on an item's detail sheet)
 const LEGEND = `<p class="legend"><span><span class="tag green">Safe</span> rebuilt or downloaded again when needed</span>
   <span><span class="tag warn">Careful</span> may hold things you want: goes to the Trash, so you can put it back</span>
@@ -966,7 +1016,7 @@ function renderPlan() {
   // nothing ticked in a category: show what it holds, greyed, rather than "0 B"; the plan total counts only ticked items
   const amt = (on) => sum(on) || !on.some((i) => i.frees === 'unknown') ? fmt(sum(on)) : 'up to ' + fmt(on.reduce((t, i) => t + i.bytes, 0));
   const chosen = plan.filter((i) => planSel.has(i.id)), tot = sum(chosen);
-  $('#dlg-size').textContent = tot ? fmt(tot) : chosen.length ? `${chosen.length} items` : '';
+  $('#dlg-size').textContent = tot ? fmt(tot) : chosen.length ? `${chosen.length} ${chosen.length === 1 ? 'item' : 'items'}` : '';
   // categories Smart Clean picks from come first, then the ones that need a look; biggest first in each.
   // Ranked by the suggestion, not the live ticks, so a row never jumps while you tick it.
   const picked = (l) => l.some(smartSafe) ? 1 : 0;
@@ -990,9 +1040,9 @@ function renderPlan() {
   $('#run-now').textContent = stops ? 'Stop now' : tot ? `Clean ${fmt(tot)}` : 'Clean now';
   const needsPw = chosen.some((i) => i.action?.kind === 'admin');
   const nPerm = chosen.filter(perm).length, trashed = chosen.filter((i) => i.action?.kind === 'trash').reduce((a, i) => a + known(i), 0);
-  $('#dlg-note').textContent = (nPerm ? `⚠ ${nPerm} permanent item${nPerm > 1 ? 's are' : ' is'} deleted for good, not moved to the Trash. ` : '') + (trashed ? `${fmt(trashed)} goes to the Trash: it's freed when you empty the Trash. ` : '')
+  $('#dlg-note').textContent = ow((nPerm ? `⚠ ${nPerm} permanent item${nPerm > 1 ? 's are' : ' is'} deleted for good, not moved to the Trash. ` : '') + (trashed ? `${fmt(trashed)} goes to the Trash: it's freed when you empty the Trash. ` : '')
     + (needsPw ? 'macOS will ask for your password once, for the 🔒 items. ' : '') + (APP ? (plan === cleanables ? 'Safe items are ticked for you. ' : '') + 'Open a category to see each item: Careful ones go to the Trash so you can put them back; Permanent ones are gone for good.'
-    : "A web page can't delete files itself: copy the commands and paste them into Terminal, or use the Sweepy Mac app.");
+    : "A web page can't delete files itself: copy the commands and paste them into Terminal, or use the Sweepy Mac app."));
   $('#dlg-note').classList.toggle('warn-note', !!nPerm);
 }
 $('#dlg-list').addEventListener('change', (e) => {
@@ -1065,7 +1115,7 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('[data-scanall]')) return scanAll();
   if (e.target.closest('[data-conns]')) { toast('Checking…'); return APP.invoke('connections').then((t) => { PV = JSON.parse(t); render(); toast('Checked just now'); }, (err) => toast(String(err))); }
   const ac = e.target.closest('[data-aicheck],[data-connect]');
-  if (ac) { e.preventDefault(); return ac.dataset.aicheck ? runCheck(ac.dataset.aicheck) : pickScanner(); }
+  if (ac) { e.preventDefault(); return ac.dataset.aicheck ? runCheck(ac.dataset.aicheck, 'ai' in ac.dataset) : pickScanner(); }
   const hk = e.target.closest('[data-h],[data-k],[data-inspect]');
   if (hk) {
     if (hk.dataset.inspect) { location.hash = 'item=' + encodeURIComponent(hk.dataset.inspect); return; }
@@ -1093,7 +1143,7 @@ async function runClean(items) { // eslint-disable-line no-param-reassign
   let freed = 0, trashed = 0, mem = 0, failed = [];
   const adminItems = items.filter((i) => i.action?.kind === 'admin');
   if (adminItems.length) { // one password prompt for all of them
-    txt.textContent = 'Waiting for your Mac password…';
+    txt.textContent = ow('Waiting for your Mac password…');
     const res = await APP.invoke('run_actions', { actions: adminItems.map((i) => i.action) });
     res.forEach((r, k) => (r.ok ? (adminItems[k].frees === 'unknown' ? 0 : (freed += adminItems[k].bytes || 0)) : failed.push(adminItems[k].name + (r.output ? ` (${r.output})` : ''))));
     items = items.filter((i) => i.action?.kind !== 'admin');
@@ -1105,14 +1155,14 @@ async function runClean(items) { // eslint-disable-line no-param-reassign
     const r = { ok: res.every((x) => x.ok), output: res.find((x) => !x.ok)?.output };
     // stops free memory, not disk: a leftover group counts each process that stopped
     [].concat(it.action || []).forEach((a, k) => { if (a.kind === 'kill' && res[k]?.ok) mem += it.procs?.[k]?.rss ?? (k ? 0 : it.rss || 0); });
-    if (!r.ok) failed.push(it.name);
+    if (!r.ok) failed.push(it.name + (r.output ? ` (${r.output})` : ''));
     else if (it.action?.kind === 'trash') trashed += it.bytes || 0; // still on disk until the Trash is emptied
     else if (it.frees !== 'unknown') freed += it.bytes || 0;
   }
   bar.style.width = '100%';
-  ttl.textContent = freed || mem ? `Freed ${[freed && fmt(freed), mem && fmt(mem) + ' of memory'].filter(Boolean).join(' and ')} ✨` : 'Done ✨';
-  txt.textContent = (trashed ? `${fmt(trashed)} moved to the Trash: empty it to get that space back. ` : '')
-    + (failed.length ? `${failed.length} couldn't be cleaned. ` : '') + 'Updating the numbers…';
+  ttl.textContent = freed || mem ? `Freed ${[freed && fmt(freed), mem && fmt(mem) + ' of memory'].filter(Boolean).join(' and ')} ✨` : failed.length && !trashed ? 'Nothing was cleaned' : 'Done ✨';
+  txt.textContent = ow((trashed ? `${fmt(trashed)} moved to the Trash: empty it to get that space back. ` : '')
+    + (failed.length === 1 ? `Couldn't clean ${failed[0]}. ` : failed.length ? `${failed.length} couldn't be cleaned: ${failed.join('; ')}. ` : '') + 'Updating the numbers…');
   try { await APP.invoke('rescan'); } catch {}
   // the reload picks up the new scan; the page stays hidden until it has drawn, and this card carries over, so nothing flickers
   try { sessionStorage.setItem('sweepy-done', JSON.stringify({ t: ttl.textContent, x: txt.textContent.replace('Updating the numbers…', '').trim(), y: $('.content')?.scrollTop || 0, long: !!trashed })); } catch {}
@@ -1146,14 +1196,16 @@ function syncCards() {
 }
 $('#rescan').innerHTML = svg('refresh', 16);
 $('#rescan').addEventListener('click', async (e) => {
-  if (!APP) return toast('This page shows the scan from ' + new Date(S.scannedAt).toLocaleString() + '. The Mac app rescans live.');
-  const b = e.currentTarget; b.classList.add('spin'); b.disabled = true; $('#scanned').textContent = 'Scanning your Mac…';
+  if (!APP) return toast('This page shows the scan from ' + new Date(S.scannedAt).toLocaleString(document.documentElement.lang) + '. The Mac app rescans live.');
+  const b = e.currentTarget; b.classList.add('spin'); b.disabled = true; $('#scanned').textContent = ow('Scanning your Mac…');
   try { await APP.invoke('rescan'); location.reload(); }
   catch (err) { $('#scanned').textContent = String(err).slice(0, 80); b.classList.remove('spin'); b.disabled = false; }
 });
 $('#q').addEventListener('input', filter);
 // ⌘K or ⌘F jumps to search from anywhere; Esc clears it
 document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'f') && !document.querySelector('dialog[open]')) { e.preventDefault(); $('#q').focus(); $('#q').select(); } });
+// Windows and Linux: the same shortcuts use Ctrl, so say so
+if (document.documentElement.classList.contains('linux')) { $('#q').setAttribute('aria-keyshortcuts', 'Control+K'); $('#settings').title = 'Settings (Ctrl+,)'; }
 $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#q').value) { e.preventDefault(); e.stopPropagation(); $('#q').value = ''; filter(); } });
 // ---------- Settings page: the gear in the top-right corner, or ⌘, ----------
 // the bundled CLI (one program, no Node needed); the app swaps in its real location
@@ -1164,25 +1216,34 @@ const hasHarness = (id) => S.ai.harnesses.some((h) => h.id === id);
 const SCANNERS = () => [...(hasHarness('claude-code') || !APP ? [['claude', 'Claude Code']] : []), ...(hasHarness('codex') || !APP ? [['codex', 'Codex']] : []), ...(APP ? [['key', 'API key']] : [])];
 const sweepyIn = (h) => AI_ALL.some((x) => x.kind === 'mcp' && x.name === 'sweepy' && x.harness === h);
 let setMode = null; // "API key" picked but not saved yet
+let keyProv = null; // provider picked in Settings, not saved yet
 function settingsView() {
-  const c = aiConf() || {}, mode = setMode || c.mode || '', results = Object.keys(aiResults()).length, openai = c.provider === 'openai';
+  const c = aiConf() || {}, mode = setMode || c.mode || '', results = Object.keys(aiResults()).length, prov = keyProv || c.provider || 'anthropic', mine = c.mode === 'key' && c.provider === prov;
   const row = (label, end) => `<div class="set-row"><span>${label}</span><span class="set-end">${end}</span></div>`;
   const group = (title, rows) => `<h3 class="set-h">${title}</h3><div class="set-group">${rows}</div>`;
-  const key = mode !== 'key' ? '' : row('Provider', `<select id="ai-provider" class="set-in"><option value="anthropic">Anthropic</option><option value="openai" ${openai ? 'selected' : ''}>OpenAI</option></select>`)
-    + row('API key', `${c.mode === 'key' ? '<button class="link-btn danger" data-set="forget-key">Remove</button>' : ''}<input id="ai-key" class="set-in" type="password" autocomplete="off" placeholder="Paste key">`)
-    + row('Model', `<input id="ai-model" class="set-in" value="${esc(c.model || 'claude-sonnet-5-5')}"><button class="btn yellow sm" data-set="save-key">Save</button>`);
+  const key = mode !== 'key' ? '' : row('Provider', `<select id="ai-provider" class="set-in">${PROVIDERS.map(([v, l]) => `<option value="${v}" ${prov === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)
+    + (prov === 'custom' ? row('Base URL', `<input id="ai-base" class="set-in" placeholder="https://…/v1" value="${esc(mine ? c.base || '' : '')}">`) : '')
+    + (prov === 'ollama' ? '' : row(prov === 'custom' ? 'API key, if it needs one' : 'API key', `${mine ? '<button class="link-btn danger" data-set="forget-key">Remove</button>' : ''}<input id="ai-key" class="set-in" type="password" autocomplete="off" placeholder="Paste key">`))
+    + row('Model', `<input id="ai-model" class="set-in" list="ai-models" placeholder="Pick or type a model" value="${esc(mine ? c.model || '' : '')}"><datalist id="ai-models"></datalist><button class="btn yellow sm" data-set="save-key">Save</button>`);
+  if (mode === 'key') setTimeout(keyHint);
+  if (APP && !(Date.now() - checkST.at < 5000)) { checkST.at = Date.now(); setTimeout(checkST); } // installed or signed in meanwhile
+  const note = (t) => row(`<span class="muted">${t}</span>`, '');
+  const ss = !APP ? '' : (SS ? row('SkillSpector by NVIDIA', '<span class="tag green">✓ Installed</span>') + note('Free and no AI: about 70 risk checks run on this computer for skills, plugins and agents. It looks up the names of the packages an add-on uses on osv.dev.')
+    : row('SkillSpector isn’t installed', `<code class="set-code">${esc(SS_INSTALL)}</code><button class="btn ghost sm" data-cmd="${esc(SS_INSTALL)}">Copy</button>`) + note('Run it in Terminal (it needs uv from astral.sh), then open Settings again. Free and no AI: about 70 risk checks on this computer.'));
+  const STATE = { connected: ['green', '✓ Connected'], 'signed-out': ['orange', 'Signed out'], installed: ['', 'Installed'], missing: ['', 'Not installed'] };
+  const aiState = SCANNERS().filter(([v]) => ST[v]).map(([v, l]) => { const [c, t] = STATE[ST[v]]; return row(l, `<span class="tag ${c}">${t}</span>${ST[v] === 'signed-out' ? `<code class="set-code">${v === 'claude' ? 'claude' : 'codex login'}</code>` : ''}`); }).join('');
   const seg = (attr, opts, on) => `<div class="seg">${opts.map(([v, l]) => `<button class="seg-btn${on === v ? ' on' : ''}" ${attr}="${v}">${l}</button>`).join('')}</div>`;
   return `<section class="card set-page"><h2 class="set-title">Settings</h2>
     ${group('Appearance', row('Theme', seg('data-theme-set', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], theme()))
       + row('Language', `<select class="set-in" id="lang">${LANGS.map(([v, l]) => `<option value="${v}" ${langPref() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`))}
-    ${group('Risk scan', row('AI connector', seg('data-scanner', SCANNERS(), mode)) + key
+    ${group('Risk scan', ss + row('AI review', seg('data-scanner', SCANNERS(), mode)) + aiState + key + note(SS ? 'Used for MCP servers and second opinions. It runs on your own plan or key.' : 'Used for every risk scan. It runs on your own plan or key.')
       + row('Saved results', results ? `${results} <button class="link-btn" data-set="clear-results">Clear</button>` : '<span class="muted">None</span>'))}
     ${APP && !LINUX ? group('Permissions', row('Full Disk Access', '<button class="btn ghost sm" data-set="fda">Open</button>')) : ''}
     ${group('For AI agents', [['claude-code', 'claude', 'Claude Code'], ['codex', 'codex', 'Codex']].filter(([h]) => hasHarness(h) || !APP).map(([h, t, l]) => row(l, sweepyIn(h) ? '<span class="tag green">✓ Added</span>' : APP ? `<button class="btn ghost sm" data-agent="${t}">Add Sweepy</button>` : `<button class="btn ghost sm" data-cmd="${esc(`${t} mcp add sweepy -- ${shq(CLI)} mcp`)}">Copy command</button>`)).join('')
       + row('Other apps', `<button class="btn ghost sm" data-cmd="${esc(JSON.stringify({ mcpServers: { sweepy: { command: CLI, args: ['mcp'] } } }, null, 2))}">Copy MCP config</button>`))}
-    ${group('For you', row('Terminal', `<code class="set-code">sweepy scan</code><button class="btn ghost sm" data-cmd="${esc(`echo "alias sweepy='\\"${CLI.replace(/["'$`\\]/g, '')}\\"'" >> ~/.zshrc`)}">Copy setup</button>`))}
+    ${group('For you', row('Terminal', `<code class="set-code">sweepy scan</code><button class="btn ghost sm" data-cmd="${esc(document.documentElement.classList.contains('windows') ? `Add-Content $PROFILE 'Set-Alias sweepy "${CLI.replace(/["'`$]/g, '')}"'` : `echo "alias sweepy='\\"${CLI.replace(/["'$`\\]/g, '')}\\"'" >> ~/.zshrc`)}">Copy setup</button>`))}
     ${APP ? group('Updates', row('Check for updates', seg('data-upd', [['on', 'On'], ['off', 'Off']], updPref())) + (UPD ? row(`Sweepy ${esc(UPD)} is ready`, '<button class="btn yellow sm" data-set="update">Update and restart</button>') : '')) : ''}
-    ${group('About', row('Welcome', '<button class="btn ghost sm" data-set="welcome">Show again</button>') + row('Version', APP_VER || 'Website demo') + row('Last scan', `${new Date(S.scannedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}${APP ? ' <button class="link-btn" data-set="rescan">Scan again</button>' : ''}`))}
+    ${group('About', row('Welcome', '<button class="btn ghost sm" data-set="welcome">Show again</button>') + row('Version', APP_VER || 'Website demo') + row('Last scan', `${new Date(S.scannedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' })}${APP ? ' <button class="link-btn" data-set="rescan">Scan again</button>' : ''}`))}
   </section>`;
 }
 const openSettings = () => { location.hash = 'settings'; };
@@ -1202,7 +1263,7 @@ let APP_VER = ''; window.__TAURI__?.app?.getVersion?.().then((v) => { APP_VER = 
 const updPref = () => { try { return localStorage.getItem('sweepy-updates') || 'on'; } catch { return 'on'; } };
 function checkUpdate() { if (!APP || updPref() === 'off') return; APP.invoke('update_check').then((v) => { if (!v) return; UPD = v; toast(`Sweepy ${v} is ready. Settings → Update`); if (current === 'settings') render(); }, () => {}); }
 setTimeout(checkUpdate, 5000);
-const pickScanner = () => { toast('Pick an AI connector first'); openSettings(); };
+const pickScanner = () => { toast('Pick an AI tool first'); openSettings(); };
 // after a scanner is saved, go back to the scan that asked for one
 function scannerSaved() {
   setMode = null;
@@ -1210,14 +1271,20 @@ function scannerSaved() {
   addEventListener('hashchange', () => { if (pendingAll) { pendingAll = false; scanAll(); } else if ($('#ai-block')) runCheck(pendingCheck); pendingCheck = null; }, { once: true });
   history.back();
 }
-function keyHint() { // whether a key is already in the Keychain (never the key itself)
-  const k = $('#ai-key'); if (!k || !APP) return;
-  APP.invoke('ai_key_status', { provider: $('#ai-provider').value }).then((has) => { k.placeholder = has ? 'Saved in Keychain' : 'Paste key'; }, () => {});
+function keyHint() { // whether a key is already in the Keychain (never the key itself), then the provider's model names
+  const provider = $('#ai-provider')?.value; if (!provider || !APP) return;
+  const k = $('#ai-key'), base = $('#ai-base')?.value.trim() || null;
+  APP.invoke('ai_key_status', { provider }).then((has) => {
+    if (k) k.placeholder = has ? 'Saved in Keychain' : 'Paste key';
+    if (!has && provider !== 'ollama' && provider !== 'custom') return;
+    if (provider === 'custom' && !base) return;
+    APP.invoke('ai_key_models', { provider, base }).then((ids) => { const d = $('#ai-models'); if (d && $('#ai-provider')?.value === provider) d.innerHTML = ids.map((i) => `<option value="${esc(i)}">`).join(''); }, () => {});
+  }, () => {});
 }
 $('#settings').innerHTML = svg('settings', 17);
 $('#settings').addEventListener('click', openSettings);
 document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === ',') { e.preventDefault(); openSettings(); } });
-$('#view').addEventListener('change', (e) => { if (e.target.id === 'lang') { try { localStorage.setItem('sweepy-lang', e.target.value); } catch {} location.reload(); return; } if (e.target.id === 'ai-provider') { $('#ai-model').value = e.target.value === 'openai' ? 'gpt-5-mini' : 'claude-sonnet-5-5'; keyHint(); } });
+$('#view').addEventListener('change', (e) => { if (e.target.id === 'lang') { try { localStorage.setItem('sweepy-lang', e.target.value); } catch {} location.reload(); return; } if (e.target.id === 'ai-provider') { keyProv = e.target.value; render(); } if (e.target.id === 'ai-base') keyHint(); });
 $('#view').addEventListener('click', async (e) => {
   const up = e.target.closest('[data-upd]');
   if (up) { try { localStorage.setItem('sweepy-updates', up.dataset.upd); } catch {} if (up.dataset.upd === 'on') checkUpdate(); return render(); }
@@ -1227,7 +1294,7 @@ $('#view').addEventListener('click', async (e) => {
   if (ag) { ag.disabled = true; ag.textContent = 'Adding…'; try { await APP.invoke('agent_add', { tool: ag.dataset.agent }); ag.outerHTML = '<span class="tag green">✓ Added</span>'; } catch (err) { toast(String(err).slice(0, 140)); ag.disabled = false; ag.textContent = 'Add Sweepy'; } return; }
   const sc = e.target.closest('[data-scanner]');
   if (sc) {
-    if (sc.dataset.scanner === 'key') { setMode = 'key'; render(); return keyHint(); }
+    if (sc.dataset.scanner === 'key') { setMode = 'key'; return render(); }
     localStorage.setItem('sweepy-ai', JSON.stringify({ mode: sc.dataset.scanner }));
     return scannerSaved();
   }
@@ -1240,13 +1307,15 @@ $('#view').addEventListener('click', async (e) => {
   else if (what === 'welcome') showWelcome();
   else if (what === 'update') { b.disabled = true; b.textContent = 'Updating…'; APP.invoke('update_install').catch((err) => { toast(String(err)); b.disabled = false; b.textContent = 'Update and restart'; }); }
   else if (what === 'save-key') {
-    const conf = { mode: 'key', provider: $('#ai-provider').value, model: $('#ai-model').value.trim() };
-    const typed = $('#ai-key').value.trim(); $('#ai-key').value = '';
+    const conf = { mode: 'key', provider: $('#ai-provider').value, model: $('#ai-model').value.trim(), ...($('#ai-base') ? { base: $('#ai-base').value.trim() } : {}) };
+    if (conf.provider === 'custom' && !/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1|\[::1\])([:/]|$))/.test(conf.base)) return toast('Use the provider’s https:// address (http:// only for a server on this computer).');
+    if (!conf.model) return toast('Pick or type a model first.');
+    const typed = $('#ai-key')?.value.trim() || ''; if ($('#ai-key')) $('#ai-key').value = '';
     try {
       if (typed) await APP.invoke('ai_key_save', { provider: conf.provider, key: typed });
-      else if (!(await APP.invoke('ai_key_status', { provider: conf.provider }))) return toast('Paste your API key first.');
+      else if (conf.provider !== 'ollama' && conf.provider !== 'custom' && !(await APP.invoke('ai_key_status', { provider: conf.provider }))) return toast('Paste your API key first.');
     } catch (err) { return toast(`Couldn’t save the key: ${err}`); }
-    localStorage.setItem('sweepy-ai', JSON.stringify(conf));
+    localStorage.setItem('sweepy-ai', JSON.stringify(conf)); keyProv = null;
     toast('Saved'); scannerSaved();
   }
 });
@@ -1303,7 +1372,7 @@ $('#sb-disk').innerHTML = (dk ? `<div class="sb-label"><h6>Storage</h6><div clas
 const hr = new Date().getHours();
 { const part = hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening', g = t('Good ' + part);
   if (g) document.querySelector('.hello h1').innerHTML = `<b>${esc(g)}</b> 👋`; else $('#hello-name').textContent = part; }
-$('#scanned').textContent = 'Scanned ' + new Date(S.scannedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+$('#scanned').textContent = (t('Scanned') || 'Scanned') + ' ' + new Date(S.scannedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
 const todo = cleanables.filter((c) => c.bytes > 100e6).length + forgotten.length;
 render();
 document.documentElement.classList.add('ready');

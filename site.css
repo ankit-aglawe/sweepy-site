@@ -190,3 +190,7 @@ footer .wrap>span{color:var(--muted)}
 @keyframes thanks{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.thanks{animation:none}}
 footer .foot-coffee{display:inline-flex;align-items:center;gap:6px}footer .foot-coffee svg{width:15px;height:15px}
+/* language picker in the footer (tools/build-lang.mjs) */
+.lang-pick select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:9999px;padding:4px 10px;opacity:.8;cursor:pointer}
+.lang-pick select:hover{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

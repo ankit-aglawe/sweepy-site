@@ -25,11 +25,12 @@ swap(/<title>[^<]*<\/title>/.exec(html)[0], `<title>Sweepy · Your AI coding too
 .foot a{color:inherit}
 </style>`);
 swap('<span class="frame-right"><span class="ghost-pill">AI Tools</span><span class="ghost-pill on">Dev Cleanup</span></span>',
-  '<span class="frame-right"><a class="ghost-pill lnk" href="/">Home</a><a class="ghost-pill dl" href="/download.html">Download for Mac</a></span>');
+  '<span class="frame-right"><a class="ghost-pill lnk" href="/">Home</a><a class="ghost-pill dl" href="/download.html">Download</a></span>');
 swap(/<footer class="foot promo">[\s\S]*?<\/footer>/.exec(html)[0],
-  '<footer class="foot promo">This is a live demo with made-up data: click around. · <a href="/download.html">Download for Mac</a> · <a href="/privacy.html">Privacy</a> · Your real scan stays on your Mac</footer>');
+  '<footer class="foot promo">This is a live demo with made-up data: click around. · <a href="/download.html">Download</a> · <a href="/privacy.html">Privacy</a> · Your real scan stays on your computer</footer>');
 // the demo is always light and opens on Home (visitors can still flip the theme in its Settings for that visit)
-swap('<script src="/app.js"></script>', '<script>try { localStorage.setItem("sweepy-theme", "light"); } catch {}</script>\n<script src="/app.js"></script>');
+// and in the language of the page that embeds it (/de/ passes ?lang=de)
+swap('<script src="/app.js"></script>', '<script>try { localStorage.setItem("sweepy-theme", "light"); const l = new URLSearchParams(location.search).get("lang"); localStorage.setItem("sweepy-lang", l || "en"); } catch {}</script>\n<script src="/app.js"></script>');
 // version stamps so browsers fetch fresh files after each sync (no stale styles or data)
 const v = Date.now().toString(36);
 for (const f of ['/style.css', '/i18n.js', '/demo.js', '/app.js']) html = html.split(`"${f}"`).join(`"${f}?v=${v}"`);
