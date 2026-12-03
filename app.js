@@ -147,6 +147,8 @@ const perm = (x) => !!x && x.level === 'caution' && ['delete', 'prune', 'tool'].
 const levelTag = (x) => perm(x) ? '<span class="tag red" title="Deleted for good: it does not go to the Trash">Permanent</span>'
   : x.level === 'caution' ? '<span class="tag warn" title="Holds things you may want. Goes to the Trash, so you can put it back">Careful</span>' : '';
 const known = (x) => (x?.frees === 'unknown' ? 0 : x?.bytes || 0); // what a clean surely frees
+// what ticked boxes free together: an item inside another ticked one (30-day chats inside the 7-day clean-up) counts once
+const tickedBytes = (on) => { const ids = new Set(on.map((t) => t.dataset.id)); return on.reduce((a, t) => { const x = REG.get(t.dataset.id); return a + (x?.subsetOf && ids.has(x.subsetOf) ? 0 : known(x)); }, 0); };
 const sz = (x) => (x.frees === 'unknown' ? 'up to ' : '') + fmt(x.bytes); // a VM trim gives back an unknown part of it
 // the page-wide Select all (across every card) leaves Permanent items for you to tick one by one
 const bulkTicks = (root) => [...root.querySelectorAll('.tick[data-id]')].filter((t) => !perm(REG.get(t.dataset.id)));
@@ -283,7 +285,9 @@ function docker() {
   if (!D.installed) return card('Docker', empty('🐳', 'Docker isn’t installed on this Mac.'), { cls: 'span3' });
   if (!D.running) return card('Docker', empty('😴', dockerOff(true)), { cls: 'span3' });
   const stats = D.df.map((r, i) => stat(['blue', 'cream', 'green', 'pink'][i % 4], fmt(parseSize(r.Size)), `${esc(r.Type)} · ${r.TotalCount} (${r.Active} active)<br>${fmt(parseSize(r.Reclaimable))} Docker could free`)).join('');
-  const quick = (D.quick || []).map((q) => row({ id: q.id, name: q.name, path: q.cmd }, { emo: '⚡', check: false, right: (levelTag(q) || lvl(q.level)) + (APP ? copyBtn(q.action, 'Run') : `<button class="copy" data-cmd="${esc(q.cmd)}">Copy</button>`) })).join('');
+  // a prune deletes for good: Run opens the plan first, like every other clean (BRAND.md §10)
+  const quick = (D.quick || []).map((q) => reg({ ...q, group: 'Docker', bytes: q.bytes || 0, note: `${q.name}. Runs ${q.cmd}: Docker deletes it for good.` }))
+    .map((q) => row({ id: q.id, name: q.name, path: q.cmd }, { emo: '⚡', check: false, right: (levelTag(q) || lvl(q.level)) + (APP ? `<button class="copy" data-clean="${esc(q.id)}">Run…</button>` : `<button class="copy" data-cmd="${esc(q.cmd)}">Copy</button>`) })).join('');
   const cont = D.containers.map((c) => row(c, { emo: c.state === 'running' ? '🟢' : '⚪', sub: `${c.image} · ${c.status}${c.ports ? ' · ' + c.ports : ''}`, right: `<span class="size">${fmt(parseSize(c.size))}</span>` })).join('');
   // sorted by what removing frees; the full size (with layers other images share) goes in the subtitle
   const imgs = [...D.images].sort((a, b) => (b.unique ?? parseSize(b.size)) - (a.unique ?? parseSize(a.size))).map((i) => row(i, { emo: '🧱',
@@ -767,13 +771,33 @@ function openSessions() {
 const RUN_IC = { Tests: '🧪', Servers: '⚡', AI: '🤖', Docker: '🐳', Startup: '🚀', Ports: '🔌' }; // same tab icons as the other pages
 // AI Sessions (Monitor): every AI tool session and what it runs. Open ones first; closed ones and unknown-tool leftovers
 // below with Stop all. A row opens the session's sheet (when it started, folder, each process with its ports and Stop).
-let openSes = null;
+let openSes = null, sheetId = null;
+// Stop on a row or in a sheet ends processes without a rescan (that takes seconds): take them out of what the page shows,
+// or the next list or sheet drawn from the old scan brings them back
+function forgetPids(pids) {
+  if (!pids.size) return;
+  const gone = (p) => pids.has(p.pid);
+  for (const arr of [procs, forgotten]) for (let i = arr.length; i--;) if (gone(arr[i])) REG.delete(arr.splice(i, 1)[0].id);
+  S.ports = S.ports.filter((p) => !gone(p));
+  for (let i = leftovers.length; i--;) {
+    const l = leftovers[i], keep = (l.procs || []).map((p) => !gone(p));
+    if (!keep.includes(true)) { REG.delete(l.id); leftovers.splice(i, 1); continue; }
+    l.procs = l.procs.filter((_, k) => keep[k]); l.action = [].concat(l.action).filter((_, k) => keep[k]);
+    l.count = l.procs.length; l.rss = l.procs.reduce((t, p) => t + p.rss, 0); l.ports = l.procs.flatMap((p) => p.ports || []);
+    l.path = l.procs.map(procLine).join('; '); l.cmd = 'kill ' + l.procs.map((p) => p.pid).join(' '); l.name = l.name.replace(/^\d+ leftover process(es)?/, `${l.count} leftover process${l.count > 1 ? 'es' : ''}`);
+  }
+  openSes = null; // sessions are rebuilt from procs
+  const open = $('#inspect').open && sheetId, sc = $('.content'), y = sc?.scrollTop;
+  render(); if (sc) sc.scrollTop = y; // the list redraws in place
+  if (open) { $('#inspect').close(); sesOpen(); if (REG.has(sheetId)) openItem(sheetId); } // the sheet redraws without them, or closes
+}
 const sesOpen = () => openSes ||= openSessions().map((x) => reg({ id: 'ses-' + (x.s.id || x.s.tool + '-' + x.s.owner), isSession: true, group: 'AI Sessions', tool: x.s.tool,
   session: x.s, owner: x.s.owner, list: x.list, name: x.s.tool + (x.title ? ' · ' + x.title : ''), rss: x.list.reduce((t, p) => t + p.rss, 0), count: x.list.length, ports: x.list.flatMap((p) => p.ports || []) }));
 // a chat's own process (claude, codex…) opens its whole session; the AI tools' own processes (chats, the apps) have no
 // Stop here: that would end a chat or break the app, so they're closed from their own window
 const chatOf = (p) => sesOpen().find((s) => s.owner === p.pid);
-const toolProc = (p) => ['Claude', 'Codex', 'Cursor'].includes(p.kind) || !!chatOf(p);
+// Docker's engine too (the Colima VM, limactl, docker-proxy): stopping one of them takes every container down; colima stop does it cleanly
+const toolProc = (p) => ['Claude', 'Codex', 'Cursor', 'Docker'].includes(p.kind) || !!chatOf(p);
 const sesList = (x) => x.list || (x.procs || []).map((p) => REG.get('proc-' + p.pid)).filter(Boolean);
 const portTags = (ports) => (ports || []).map((x) => `<span class="tag blue">:${x}</span>`).join('');
 function sessionsView() {
@@ -786,6 +810,7 @@ function sessionsView() {
     ${card(`Open AI Sessions <small>${open.length}</small>`, rows ? `<ul class="list">${rows}</ul>` : empty('💤', 'No AI tool session is running'), { icon: '💬' })}</div>`;
 }
 function openSession(x) {
+  sheetId = x.id;
   const list = sesList(x), ses = x.session || {}, closed = !ses.alive, unknown = x.tool === 'unknown tool';
   const oldest = Math.max(0, ...list.map((p) => p.secs || 0)), owner = list.find((p) => p.pid === x.owner);
   const started = new Date(new Date(S.scannedAt).getTime() - (owner?.secs || oldest) * 1000);
@@ -815,7 +840,7 @@ function processesView(sub) {
   const mem = procs.reduce((a, p) => a + p.rss, 0), m = S.memory;
   const stats = `<div class="grid g4" style="margin-bottom:20px">${stat('green', procs.length, 'dev & AI processes')}${stat('pink', fmt(mem), 'memory they use')}${m ? stat(m.swapUsed / (m.swapTotal || 1) > 0.8 ? 'pink' : 'blue', `${fmt(m.swapUsed)}`, `swap used of ${fmt(m.swapTotal)} · ${m.freePct}% memory free`) : stat('blue', S.ports.length, 'ports listening')}<a class="stat tile cream" href="#sessions" style="min-height:0" title="Stop them on AI Sessions"><b>${leftovers.reduce((t, l) => t + l.count, 0)}</b><small>leftover processes · AI Sessions →</small></a></div>`;
   if (cur[1] === 'startup') return bar + stats + card(`Starts with Your Mac <small>${S.startup.length}</small>`, S.startup.length ? startupList(S.startup.map((x) => row({ ...x, name: x.name }, { emo: x.scope === 'you' ? '👤' : '🖥️', check: false,
-    sub: x.program || x.label, right: `<span class="tag">${x.scope === 'you' ? 'Just you' : x.scope === 'all' ? 'All users' : 'System (admin)'}</span>${x.missing ? '<span class="tag red">App is gone</span>' : ''}${x.remote ? '<span class="tag orange" title="Lets someone see or control this Mac from elsewhere">Remote access</span>' : ''}${x.keepAlive ? '<span class="tag orange">Always on</span>' : ''}${x.scope === 'you' ? copyBtn(x.action, 'Stop') : x.managed ? '<span class="tag" title="Your company’s device-management, security or VPN software. Sweepy leaves it alone.">Managed by IT</span>' : x.action && APP ? `<button class="copy" data-startup="${esc(x.id)}">Remove…</button>` : '<span class="tag">Needs admin</span>'}` }))) : empty('🌙', 'Nothing starts with your Mac'), { icon: '🚀' });
+    sub: x.program || x.label, right: `<span class="tag">${x.scope === 'you' ? 'Just you' : x.scope === 'all' ? 'All users' : 'System (admin)'}</span>${x.missing ? '<span class="tag red">App is gone</span>' : ''}${x.remote ? '<span class="tag orange" title="Lets someone see or control this Mac from elsewhere">Remote access</span>' : ''}${x.keepAlive ? '<span class="tag orange">Always on</span>' : ''}${x.scope === 'you' ? (x.action && APP ? `<button class="copy" data-startup="${esc(x.id)}">Stop…</button>` : '') : x.managed ? '<span class="tag" title="Your company’s device-management, security or VPN software. Sweepy leaves it alone.">Managed by IT</span>' : x.action && APP ? `<button class="copy" data-startup="${esc(x.id)}">Remove…</button>` : '<span class="tag">Needs admin</span>'}` }))) : empty('🌙', 'Nothing starts with your Mac'), { icon: '🚀' });
   if (cur[1] === 'ports') {
     const owners = [...new Map(S.ports.map((p) => [p.pid, p])).values()]; // one row per app, all its ports together
     const rows = owners.map((o) => { const mine = S.ports.filter((p) => p.pid === o.pid).map((p) => ':' + p.port);
@@ -879,8 +904,10 @@ async function setShare(id, share) {
       await APP.invoke('set_privacy_switch', { id, share });
     }
     x.off = !share; toast(`${x.tool} ${x.label.toLowerCase()} ${share ? 'turned on' : 'turned off'}`);
+    // read the files back, so the row shows what the tool will really see (and its note isn't left saying "now all")
+    try { PV = JSON.parse(await APP.invoke('connections')); } catch {}
   } catch (err) { toast(`Couldn't change it: ${err.message || err}`); }
-  render();
+  const sc = $('.content'), y = sc?.scrollTop; render(); if (sc) sc.scrollTop = y; // stay where the switch is
 }
 
 const TABS = [['home', 'Home', home], ['caches', 'Dev Space', cachesView, () => caches.length], ['mac', 'Mac Junk', macView, () => macJunk.length], ['system', 'System', systemView, () => systemItems.filter((x) => x.action).length], ['hidden', 'Hidden Space', hiddenView, () => hiddenSpace.length], ...AI_PAGES.map(([r, label, k]) => [r, label, () => { kSel = k; return aiView(); }, () => AI_ALL.filter((x) => ofKind(k)(x) && x.level !== 'ok').length]), ['apps', 'AI Apps', appsView, () => bothBilled().length], ['processes', 'Running', processesView, () => procs.length], ['sessions', 'AI Sessions', sessionsView, () => leftovers.length], ['privacy', 'Privacy', privacyView, () => PV.settings.filter((x) => x.kind !== 'info' && !x.off).length], ['projects', 'Projects', projectsView], ['settings', 'Settings', settingsView]];
@@ -959,6 +986,7 @@ function openItem(id) {
 }
 // a running process: what it is, how much memory, how long, why it may be forgotten, and Stop
 function openProc(x) {
+  sheetId = x.id;
   const ses = x.session, facts = [['Memory', fmt(x.rss)], ['Running for', ago(x.secs)], ['Kind', x.kind], ['Started by', ses && `${ses.tool}${ses.alive ? '' : ' (closed)'}${ses.via === 'folder' ? ' · same folder' : ses.via === 'remembered' ? ' · seen by an earlier scan' : ''}`], ['Chat', x.chat || ses?.title], ['Session', ses?.id], ['Folder', x.cwd], ['Worktree', x.worktree], ['Ports', (x.ports || []).map((p) => ':' + p).join(' ')], ['PID', String(x.pid)]].filter(([, v]) => v);
   const why = x.leftover ? ['orange', 'Leftover', ses?.tool === 'unknown tool' ? 'Its parent process has exited, and no AI tool marker says which tool started it. Nothing is using it.' : `The ${ses?.tool} session that started it has ended, so nothing is using it. Stopping it frees its memory${x.ports ? ' and its port' : ''}.`]
     : forgotten.includes(x) ? ['orange', 'Forgotten?', 'It has been running for over a day and isn’t part of an open chat or app. Stopping it frees its memory; start it again if you still need it.']
@@ -1012,7 +1040,8 @@ function openClean(which) {
 function renderPlan() {
   const by = {};
   plan.forEach((i) => (by[i.group || 'Other'] ||= []).push(i));
-  const sum = (l) => l.reduce((a, i) => a + (i.frees === 'unknown' ? 0 : i.bytes || 0), 0); // a VM trim frees an unknown amount
+  // a VM trim frees an unknown amount; an item inside another one on the list (30-day chats inside the 7-day clean-up) counts once
+  const sum = (l) => l.reduce((a, i) => a + (i.frees === 'unknown' || (i.subsetOf && l.some((p) => p.id === i.subsetOf)) ? 0 : i.bytes || 0), 0);
   // nothing ticked in a category: show what it holds, greyed, rather than "0 B"; the plan total counts only ticked items
   const amt = (on) => sum(on) || !on.some((i) => i.frees === 'unknown') ? fmt(sum(on)) : 'up to ' + fmt(on.reduce((t, i) => t + i.bytes, 0));
   const chosen = plan.filter((i) => planSel.has(i.id)), tot = sum(chosen);
@@ -1105,11 +1134,14 @@ document.addEventListener('click', (e) => {
     const acts = [].concat(JSON.parse(runBtn.dataset.run)), it = REG.get(runBtn.closest('[data-open]')?.dataset.open) || [...REG.values()].find((x) => JSON.stringify(x.action) === runBtn.dataset.run);
     APP.invoke('run_actions', { actions: acts }).then((res) => { const ok = res.filter((r) => r.ok).length, mem = acts.reduce((t, a, k) => t + (a.kind === 'kill' && res[k]?.ok ? it?.procs?.[k]?.rss ?? (k ? 0 : it?.rss || 0) : 0), 0);
       runBtn.textContent = ok === res.length ? '✓ Done' : ok ? `${ok} of ${res.length}` : 'Failed';
+      // a stopped process (or one whose PID now belongs to something else) is no longer the one the scan saw
+      forgetPids(new Set(acts.filter((a, k) => a.kind === 'kill' && (res[k]?.ok || /different process/.test(res[k]?.output || ''))).map((a) => a.pid)));
       toast(ok ? (mem ? `Stopped · freed ${fmt(mem)} of memory` : res.find((r) => r.output)?.output || 'Done') : res[0]?.output || 'That didn’t work'); });
     return;
   }
   const suBtn = e.target.closest('[data-startup]');
-  if (suBtn) { const x = S.startup.find((s) => s.id === suBtn.dataset.startup); REG.set(x.id, { id: x.id, name: x.name, path: x.path, cmd: x.cmd, action: x.action, level: 'caution', group: 'Startup Items', note: `Starts with your Mac for everyone: ${x.program || x.label}. Remove it only if you no longer use that app. Asks for your Mac password once; the file goes to your Trash.` }); return openClean(x.id); }
+  if (suBtn) { const x = S.startup.find((s) => s.id === suBtn.dataset.startup); REG.set(x.id, { id: x.id, name: x.name, path: x.path, cmd: x.cmd, action: x.action, level: 'caution', group: 'Startup Items', note: x.scope === 'you' ? `Starts when you log in: ${x.program || x.label}. Sweepy stops it and moves its file to the Trash, so you can put it back.`
+    : `Starts with your Mac for everyone: ${x.program || x.label}. Remove it only if you no longer use that app. Asks for your Mac password once; the file goes to your Trash.` }); return openClean(x.id); }
   const rmBtn = e.target.closest('[data-remove]');
   if (rmBtn) { const x = AI_BY_ID.get(rmBtn.dataset.remove); REG.set(x.id, { id: x.id, name: x.name, cmd: removeCmd(x), action: x.remove, level: 'caution', group: '' }); return openClean(x.id); }
   if (e.target.closest('[data-scanall]')) return scanAll();
@@ -1157,7 +1189,7 @@ async function runClean(items) { // eslint-disable-line no-param-reassign
     [].concat(it.action || []).forEach((a, k) => { if (a.kind === 'kill' && res[k]?.ok) mem += it.procs?.[k]?.rss ?? (k ? 0 : it.rss || 0); });
     if (!r.ok) failed.push(it.name + (r.output ? ` (${r.output})` : ''));
     else if (it.action?.kind === 'trash') trashed += it.bytes || 0; // still on disk until the Trash is emptied
-    else if (it.frees !== 'unknown') freed += it.bytes || 0;
+    else if (it.frees !== 'unknown' && !(it.subsetOf && items.some((p) => p.id === it.subsetOf))) freed += it.bytes || 0; // counted with its parent
   }
   bar.style.width = '100%';
   ttl.textContent = freed || mem ? `Freed ${[freed && fmt(freed), mem && fmt(mem) + ' of memory'].filter(Boolean).join(' and ')} ✨` : failed.length && !trashed ? 'Nothing was cleaned' : 'Done ✨';
@@ -1178,7 +1210,7 @@ function cleanIds(ids) {
 function syncCards() {
   document.querySelectorAll('#view [data-clean-card]').forEach((btn) => {
     const c = btn.closest('.card'), ticks = [...c.querySelectorAll('.tick[data-id]')], on = ticks.filter((t) => t.checked);
-    const bytes = on.reduce((a, t) => a + known(REG.get(t.dataset.id)), 0), act = btn.dataset.act;
+    const bytes = tickedBytes(on), act = btn.dataset.act;
     btn.disabled = !on.length;
     btn.textContent = on.length ? `${act} ${on.length}${bytes ? ' · ' + fmt(bytes) : ''}` : `Select items to ${act.toLowerCase()}`;
     const sa = c.querySelector('[data-selall]');
@@ -1187,7 +1219,7 @@ function syncCards() {
   const pb = $('#view [data-clean-page]');
   if (pb) {
     const ticks = [...document.querySelectorAll('#view .tick[data-id]')], on = ticks.filter((t) => t.checked);
-    const bytes = on.reduce((a, t) => a + known(REG.get(t.dataset.id)), 0);
+    const bytes = tickedBytes(on);
     pb.disabled = !on.length; pb.textContent = on.length ? `Clean ${on.length} · ${fmt(bytes)}` : 'Select items to clean';
     $('#view .sel-page').textContent = on.length;
     const bulk = bulkTicks($('#view'));
@@ -1228,8 +1260,12 @@ function settingsView() {
   if (mode === 'key') setTimeout(keyHint);
   if (APP && !(Date.now() - checkST.at < 5000)) { checkST.at = Date.now(); setTimeout(checkST); } // installed or signed in meanwhile
   const note = (t) => row(`<span class="muted">${t}</span>`, '');
+  const cmdRow = (label, cmd) => row(label, `<code class="set-code">${esc(cmd)}</code><button class="btn ghost sm" data-cmd="${esc(cmd)}">Copy</button>`);
+  // uv, the installer SkillSpector uses: Homebrew's when there is one, Astral's own script otherwise, winget on Windows
+  const uvInstall = () => (document.documentElement.classList.contains('windows') ? 'winget install --id=astral-sh.uv -e' : ST.brew ? 'brew install uv' : 'curl -LsSf https://astral.sh/uv/install.sh | sh');
   const ss = !APP ? '' : (SS ? row('SkillSpector by NVIDIA', '<span class="tag green">✓ Installed</span>') + note('Free and no AI: about 70 risk checks run on this computer for skills, plugins and agents. It looks up the names of the packages an add-on uses on osv.dev.')
-    : row('SkillSpector isn’t installed', `<code class="set-code">${esc(SS_INSTALL)}</code><button class="btn ghost sm" data-cmd="${esc(SS_INSTALL)}">Copy</button>`) + note('Run it in Terminal (it needs uv from astral.sh), then open Settings again. Free and no AI: about 70 risk checks on this computer.'));
+    : ST.uv === false ? cmdRow('1. Install uv', uvInstall()) + cmdRow('2. Install SkillSpector', SS_INSTALL) + note('Run both in Terminal, then open Settings again. uv installs Python tools; SkillSpector is free and uses no AI: about 70 risk checks on this computer.')
+    : cmdRow('SkillSpector isn’t installed', SS_INSTALL) + note('Run it in Terminal, then open Settings again. Free and no AI: about 70 risk checks on this computer.'));
   const STATE = { connected: ['green', '✓ Connected'], 'signed-out': ['orange', 'Signed out'], installed: ['', 'Installed'], missing: ['', 'Not installed'] };
   const aiState = SCANNERS().filter(([v]) => ST[v]).map(([v, l]) => { const [c, t] = STATE[ST[v]]; return row(l, `<span class="tag ${c}">${t}</span>${ST[v] === 'signed-out' ? `<code class="set-code">${v === 'claude' ? 'claude' : 'codex login'}</code>` : ''}`); }).join('');
   const seg = (attr, opts, on) => `<div class="seg">${opts.map(([v, l]) => `<button class="seg-btn${on === v ? ' on' : ''}" ${attr}="${v}">${l}</button>`).join('')}</div>`;
