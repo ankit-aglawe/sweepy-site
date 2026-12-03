@@ -43,7 +43,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=20">
+<link rel="stylesheet" href="/site.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -112,9 +112,17 @@
 </main>
 
 <footer><div class="wrap">
-  <a class="brand foot-brand" href="/es/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
-  <span>Hecho para quienes programan con IA.</span>
-  <nav><a href="/es/download.html">Descargar</a><a href="/es/privacy.html">Privacidad</a><a href="mailto:[contact email]">Contacto</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Invítame a un café</a></nav><!-- langs --><label class="lang-pick"><span class="sr">Idioma</span><select onchange="location.href=this.value" aria-label="Idioma"><option value="/">English</option><option value="/es/" selected>Español</option><option value="/fr/">Français</option><option value="/de/">Deutsch</option><option value="/ja/">日本語</option><option value="/zh/">简体中文</option><option value="/ko/">한국어</option></select></label><!-- /langs -->
+  <div class="foot-top">
+    <div class="foot-id">
+      <a class="brand foot-brand" href="/es/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
+      <p>Hecho para quienes programan con IA.</p>
+    </div>
+    <nav><a href="/es/download.html">Descargar</a><a href="/es/privacy.html">Privacidad</a><a href="mailto:[contact email]">Contacto</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Invítame a un café</a></nav>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Sweepy</p><p class="foot-note">Tu escaneo se queda en tu equipo</p>
+    <!-- langs --><label class="lang-pick"><span class="sr">Idioma</span><select onchange="location.href=this.value" aria-label="Idioma"><option value="/">English</option><option value="/es/" selected>Español</option><option value="/fr/">Français</option><option value="/de/">Deutsch</option><option value="/ja/">日本語</option><option value="/zh/">简体中文</option><option value="/ko/">한국어</option></select></label><!-- /langs -->
+  </div>
 </div></footer>
 <script>
 // the demo renders at the app's real window size (1374 x 894) and is scaled to fit the first screen, same proportions

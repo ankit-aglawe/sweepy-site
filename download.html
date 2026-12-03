@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sweepy.sh/download.html">
 <!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=20">
+<link rel="stylesheet" href="/site.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -46,22 +46,25 @@
   </section>
 
   <section class="platforms" aria-label="Downloads">
-    <div class="plat now" id="mac"><span class="plat-ico"><svg><use href="#apple"/></svg></span>
-      <div><b>macOS</b><p>Apple Silicon (M1 or later) · macOS 13 or later</p>
-        <div class="files"><a class="file" data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg">Download .dmg</a></div></div>
-      <span class="pill ok">Available</span></div>
-    <div class="plat now" id="windows"><span class="plat-ico"><svg><use href="#win"/></svg></span>
-      <div><b>Windows</b><p>Windows 10 and 11 · 64-bit</p>
-        <div class="files"><a class="file" data-asset="win" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_x64-setup.exe">Download installer (.exe)</a></div></div>
-      <span class="pill ok">Available</span></div>
-    <div class="plat now" id="linux"><span class="plat-ico"><svg><use href="#tux"/></svg></span>
-      <div><b>Linux</b><p>Ubuntu, Debian, Mint, Pop!_OS (.deb) · Fedora, openSUSE (.rpm)</p>
+    <div class="plat now" id="mac">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#apple"/></svg></span><b>macOS</b></div>
+      <div><p>Apple Silicon (M1 or later) · macOS 13 or later</p>
+        <p class="plat-meta">27 MB · Updates itself from inside the app</p>
+        <div class="files"><a class="file" data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg">Download .dmg</a></div></div></div>
+    <div class="plat now" id="windows">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#win"/></svg></span><b>Windows</b></div>
+      <div><p>Windows 10 and 11 · 64-bit</p>
+        <p class="plat-meta">30 MB · No administrator needed</p>
+        <div class="files"><a class="file" data-asset="win" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_x64-setup.exe">Download installer (.exe)</a></div></div></div>
+    <div class="plat now" id="linux">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#tux"/></svg></span><b>Linux</b></div>
+      <div><p>Ubuntu, Debian, Mint, Pop!_OS (.deb) · Fedora, openSUSE (.rpm)</p>
+        <p class="plat-meta">41 MB · Updates come through new packages</p>
         <div class="files">
           <a class="file" data-asset="deb-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_amd64.deb">.deb · x86_64</a>
           <a class="file" data-asset="rpm-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.x86_64.rpm">.rpm · x86_64</a>
           <a class="file" data-asset="deb-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_arm64.deb">.deb · ARM</a>
-          <a class="file" data-asset="rpm-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.aarch64.rpm">.rpm · ARM</a></div></div>
-      <span class="pill ok">Available</span></div>
+          <a class="file" data-asset="rpm-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.aarch64.rpm">.rpm · ARM</a></div></div></div>
   </section>
 
   <section class="dl-sec" id="install">
@@ -91,28 +94,38 @@ sudo dnf install ./Sweepy-*.rpm</pre></li>
     </ol>
   </section>
 
-  <section class="dl-sec">
-    <p class="eyebrow">Good to know</p>
+  <section class="dl-sec term" id="terminal">
+    <div><h2>Use it from the terminal</h2>
+      <p>On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code or Codex, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p></div>
+    <pre>sweepy scan     # what's using space and memory
+sweepy clean    # pick, confirm, clean</pre>
+  </section>
+
+  <section class="dl-sec" id="faq">
     <h2>Before you ask.</h2>
-    <div class="know">
-      <div><h3>Use it from the terminal</h3>
-        <p>On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code or Codex, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p>
-        <pre>sweepy scan     # what's using space and memory
-sweepy clean    # pick, confirm, clean</pre></div>
-      <div><h3>Updates</h3>
-        <p>On Mac and Windows, Sweepy checks a few seconds after it opens and shows <b>Update and restart</b> in Settings. Every update is signed, and Sweepy refuses one that isn't. On Linux, install the new package the same way as the first. Turn the check off in Settings → Updates.</p></div>
-      <div><h3>Why does my system warn me?</h3>
-        <p>Signing certificates from Apple and Microsoft cost money each year, and Sweepy is free. The warning only means the app isn't signed yet, not that anything was found. Every file has a SHA-256 checksum on the <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>release page</a> if you want to check your download.</p></div>
-      <div><h3>Removing Sweepy</h3>
-        <p><b>Mac:</b> drag it from Applications to the Trash. <b>Windows:</b> Settings → Apps → Sweepy → Uninstall. <b>Linux:</b> <code>sudo apt remove sweepy</code> or <code>sudo dnf remove sweepy</code>. Its saved scan stays in your app data folder until you delete it.</p></div>
+    <div class="faq">
+      <details><summary>Why does my system warn me?</summary>
+        <p>Signing certificates from Apple and Microsoft cost money each year, and Sweepy is free. The warning only means the app isn't signed yet, not that anything was found. Every file has a SHA-256 checksum on the <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>release page</a> if you want to check your download.</p></details>
+      <details><summary>How do updates work?</summary>
+        <p>On Mac and Windows, Sweepy checks a few seconds after it opens and shows <b>Update and restart</b> in Settings. Every update is signed, and Sweepy refuses one that isn't. On Linux, install the new package the same way as the first. Turn the check off in Settings → Updates.</p></details>
+      <details><summary>How do I remove Sweepy?</summary>
+        <p><b>Mac:</b> drag it from Applications to the Trash. <b>Windows:</b> Settings → Apps → Sweepy → Uninstall. <b>Linux:</b> <code>sudo apt remove sweepy</code> or <code>sudo dnf remove sweepy</code>. Its saved scan stays in your app data folder until you delete it.</p></details>
     </div>
   </section>
 </div></main>
 
 <footer><div class="wrap">
-  <a class="brand foot-brand" href="/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
-  <span>Made for people who code with AI.</span>
-  <nav><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="mailto:[contact email]">Contact</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Buy me a coffee</a></nav><!-- langs --><label class="lang-pick"><span class="sr">Language</span><select onchange="location.href=this.value" aria-label="Language"><option value="/download.html" selected>English</option><option value="/es/download.html">Español</option><option value="/fr/download.html">Français</option><option value="/de/download.html">Deutsch</option><option value="/ja/download.html">日本語</option><option value="/zh/download.html">简体中文</option><option value="/ko/download.html">한국어</option></select></label><!-- /langs -->
+  <div class="foot-top">
+    <div class="foot-id">
+      <a class="brand foot-brand" href="/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
+      <p>Made for people who code with AI.</p>
+    </div>
+    <nav><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="mailto:[contact email]">Contact</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>Buy me a coffee</a></nav>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Sweepy</p><p class="foot-note">Your scan stays on your computer</p>
+    <!-- langs --><label class="lang-pick"><span class="sr">Language</span><select onchange="location.href=this.value" aria-label="Language"><option value="/download.html" selected>English</option><option value="/es/download.html">Español</option><option value="/fr/download.html">Français</option><option value="/de/download.html">Deutsch</option><option value="/ja/download.html">日本語</option><option value="/zh/download.html">简体中文</option><option value="/ko/download.html">한국어</option></select></label><!-- /langs -->
+  </div>
 </div></footer>
 <script src="/os.js?v=4"></script>
 <script>

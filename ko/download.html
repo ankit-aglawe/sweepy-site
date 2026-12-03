@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sweepy.sh/ko/download.html">
 <!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=20">
+<link rel="stylesheet" href="/site.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -46,22 +46,25 @@
   </section>
 
   <section class="platforms" aria-label="다운로드">
-    <div class="plat now" id="mac"><span class="plat-ico"><svg><use href="#apple"/></svg></span>
-      <div><b>macOS</b><p>Apple Silicon (M1 이상) · macOS 13 이상</p>
-        <div class="files"><a class="file" data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg">.dmg 다운로드</a></div></div>
-      <span class="pill ok">사용 가능</span></div>
-    <div class="plat now" id="windows"><span class="plat-ico"><svg><use href="#win"/></svg></span>
-      <div><b>Windows</b><p>Windows 10, 11 · 64비트</p>
-        <div class="files"><a class="file" data-asset="win" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_x64-setup.exe">설치 프로그램 다운로드 (.exe)</a></div></div>
-      <span class="pill ok">사용 가능</span></div>
-    <div class="plat now" id="linux"><span class="plat-ico"><svg><use href="#tux"/></svg></span>
-      <div><b>Linux</b><p>Ubuntu, Debian, Mint, Pop!_OS (.deb) · Fedora, openSUSE (.rpm)</p>
+    <div class="plat now" id="mac">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#apple"/></svg></span><b>macOS</b></div>
+      <div><p>Apple Silicon (M1 이상) · macOS 13 이상</p>
+        <p class="plat-meta">27 MB · 앱 안에서 업데이트</p>
+        <div class="files"><a class="file" data-asset="mac" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_aarch64.dmg">.dmg 다운로드</a></div></div></div>
+    <div class="plat now" id="windows">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#win"/></svg></span><b>Windows</b></div>
+      <div><p>Windows 10, 11 · 64비트</p>
+        <p class="plat-meta">30 MB · 관리자 권한 필요 없음</p>
+        <div class="files"><a class="file" data-asset="win" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_x64-setup.exe">설치 프로그램 다운로드 (.exe)</a></div></div></div>
+    <div class="plat now" id="linux">
+      <div class="plat-head"><span class="plat-ico"><svg><use href="#tux"/></svg></span><b>Linux</b></div>
+      <div><p>Ubuntu, Debian, Mint, Pop!_OS (.deb) · Fedora, openSUSE (.rpm)</p>
+        <p class="plat-meta">41 MB · 새 패키지로 업데이트</p>
         <div class="files">
           <a class="file" data-asset="deb-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_amd64.deb">.deb · x86_64</a>
           <a class="file" data-asset="rpm-x64" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.x86_64.rpm">.rpm · x86_64</a>
           <a class="file" data-asset="deb-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy_0.1.0_arm64.deb">.deb · ARM</a>
-          <a class="file" data-asset="rpm-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.aarch64.rpm">.rpm · ARM</a></div></div>
-      <span class="pill ok">사용 가능</span></div>
+          <a class="file" data-asset="rpm-arm" href="https://github.com/ankit-aglawe/sweepy/releases/download/v0.1.0/Sweepy-0.1.0-1.aarch64.rpm">.rpm · ARM</a></div></div></div>
   </section>
 
   <section class="dl-sec" id="install">
@@ -91,28 +94,38 @@ sudo dnf install ./Sweepy-*.rpm</pre></li>
     </ol>
   </section>
 
-  <section class="dl-sec">
-    <p class="eyebrow">알아 두면 좋아요</p>
+  <section class="dl-sec term" id="terminal">
+    <div><h2>터미널에서 쓰기</h2>
+      <p>Linux에서는 터미널에서 바로 <code>sweepy</code>를 쓸 수 있어요. Mac과 Windows에서는 Sweepy에서 <b>설정 → 직접 사용 → 터미널</b>을 열고 <b>설치 명령 복사</b>를 클릭하세요. Claude Code나 Codex에는 <b>설정 → AI 에이전트용</b>을 쓰세요. 에이전트는 살펴보고 계획만 세울 수 있고, 정리는 항상 직접 해야 해요.</p></div>
+    <pre>sweepy scan     # what's using space and memory
+sweepy clean    # pick, confirm, clean</pre>
+  </section>
+
+  <section class="dl-sec" id="faq">
     <h2>묻기 전에.</h2>
-    <div class="know">
-      <div><h3>터미널에서 쓰기</h3>
-        <p>Linux에서는 터미널에서 바로 <code>sweepy</code>를 쓸 수 있어요. Mac과 Windows에서는 Sweepy에서 <b>설정 → 직접 사용 → 터미널</b>을 열고 <b>설치 명령 복사</b>를 클릭하세요. Claude Code나 Codex에는 <b>설정 → AI 에이전트용</b>을 쓰세요. 에이전트는 살펴보고 계획만 세울 수 있고, 정리는 항상 직접 해야 해요.</p>
-        <pre>sweepy scan     # what's using space and memory
-sweepy clean    # pick, confirm, clean</pre></div>
-      <div><h3>업데이트</h3>
-        <p>Mac과 Windows에서는 Sweepy가 열리고 몇 초 뒤에 업데이트를 확인해서 설정에 <b>업데이트 후 재시작</b>을 보여 줘요. 모든 업데이트는 서명되어 있고, 서명이 없는 업데이트는 거부해요. Linux에서는 처음과 같은 방법으로 새 패키지를 설치하세요. 확인 기능은 설정 → 업데이트에서 끌 수 있어요.</p></div>
-      <div><h3>시스템이 왜 경고하나요?</h3>
-        <p>Apple과 Microsoft의 서명 인증서는 매년 비용이 드는데, Sweepy는 무료예요. 경고는 앱이 아직 서명되지 않았다는 뜻일 뿐, 무언가 발견됐다는 뜻이 아니에요. 다운로드한 파일을 확인하고 싶다면 <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>릴리스 페이지</a>에서 모든 파일의 SHA-256 체크섬을 볼 수 있어요.</p></div>
-      <div><h3>Sweepy 삭제하기</h3>
-        <p><b>Mac:</b> 응용 프로그램 폴더에서 휴지통으로 드래그하세요. <b>Windows:</b> 설정 → 앱 → Sweepy → 제거. <b>Linux:</b> <code>sudo apt remove sweepy</code> 또는 <code>sudo dnf remove sweepy</code>. 저장된 스캔 결과는 직접 지우기 전까지 앱 데이터 폴더에 남아요.</p></div>
+    <div class="faq">
+      <details><summary>시스템이 왜 경고하나요?</summary>
+        <p>Apple과 Microsoft의 서명 인증서는 매년 비용이 드는데, Sweepy는 무료예요. 경고는 앱이 아직 서명되지 않았다는 뜻일 뿐, 무언가 발견됐다는 뜻이 아니에요. 다운로드한 파일을 확인하고 싶다면 <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>릴리스 페이지</a>에서 모든 파일의 SHA-256 체크섬을 볼 수 있어요.</p></details>
+      <details><summary>업데이트는 어떻게 되나요?</summary>
+        <p>Mac과 Windows에서는 Sweepy가 열리고 몇 초 뒤에 업데이트를 확인해서 설정에 <b>업데이트 후 재시작</b>을 보여 줘요. 모든 업데이트는 서명되어 있고, 서명이 없는 업데이트는 거부해요. Linux에서는 처음과 같은 방법으로 새 패키지를 설치하세요. 확인 기능은 설정 → 업데이트에서 끌 수 있어요.</p></details>
+      <details><summary>Sweepy는 어떻게 제거하나요?</summary>
+        <p><b>Mac:</b> 응용 프로그램 폴더에서 휴지통으로 드래그하세요. <b>Windows:</b> 설정 → 앱 → Sweepy → 제거. <b>Linux:</b> <code>sudo apt remove sweepy</code> 또는 <code>sudo dnf remove sweepy</code>. 저장된 스캔 결과는 직접 지우기 전까지 앱 데이터 폴더에 남아요.</p></details>
     </div>
   </section>
 </div></main>
 
 <footer><div class="wrap">
-  <a class="brand foot-brand" href="/ko/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
-  <span>AI와 함께 코딩하는 사람들을 위해 만들었어요.</span>
-  <nav><a href="/ko/">홈</a><a href="/ko/privacy.html">개인정보</a><a href="mailto:[contact email]">문의</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>커피 한 잔 사 주기</a></nav><!-- langs --><label class="lang-pick"><span class="sr">언어</span><select onchange="location.href=this.value" aria-label="언어"><option value="/download.html">English</option><option value="/es/download.html">Español</option><option value="/fr/download.html">Français</option><option value="/de/download.html">Deutsch</option><option value="/ja/download.html">日本語</option><option value="/zh/download.html">简体中文</option><option value="/ko/download.html" selected>한국어</option></select></label><!-- /langs -->
+  <div class="foot-top">
+    <div class="foot-id">
+      <a class="brand foot-brand" href="/ko/"><span class="foot-mochi" aria-hidden="true"><svg><use href="#mochi"/></svg></span>Sweepy</a>
+      <p>AI와 함께 코딩하는 사람들을 위해 만들었어요.</p>
+    </div>
+    <nav><a href="/ko/">홈</a><a href="/ko/privacy.html">개인정보</a><a href="mailto:[contact email]">문의</a><a href="https://buymeacoffee.com/ankitai" target="_blank" rel="noopener" class="foot-coffee"><svg><use href="#bmc"/></svg>커피 한 잔 사 주기</a></nav>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Sweepy</p><p class="foot-note">스캔 결과는 내 컴퓨터에만 남아요</p>
+    <!-- langs --><label class="lang-pick"><span class="sr">언어</span><select onchange="location.href=this.value" aria-label="언어"><option value="/download.html">English</option><option value="/es/download.html">Español</option><option value="/fr/download.html">Français</option><option value="/de/download.html">Deutsch</option><option value="/ja/download.html">日本語</option><option value="/zh/download.html">简体中文</option><option value="/ko/download.html" selected>한국어</option></select></label><!-- /langs -->
+  </div>
 </div></footer>
 <script>window.SWEEPY_T = {"Download for Mac":"Mac용 다운로드","Download for Windows":"Windows용 다운로드","Download for Linux":"Linux용 다운로드","your Mac.":"내 Mac에.","your PC.":"내 PC에.","Linux.":"Linux에.","your computer.":"내 컴퓨터에.","Pick .deb or .rpm below.":"아래에서 .deb 또는 .rpm을 고르세요.","Sweepy runs on your computer. Send yourself the link.":"Sweepy는 컴퓨터에서 실행돼요. 링크를 나에게 보내 두세요.","Send to my computer":"내 컴퓨터로 보내기","Link copied":"링크를 복사했어요"};</script>
 <script src="/os.js?v=4"></script>

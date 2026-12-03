@@ -104,5 +104,10 @@
   "Last updated: [date]": "最后更新：[date]",
   "Privacy · Sweepy": "隐私 · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepy 无需账号、不做追踪，你的扫描结果从不离开你的电脑。这里说明它会读取什么，以及哪些少量内容只在你选择时才会离开。",
-  "Download .dmg": "下载 .dmg"
+  "Download .dmg": "下载 .dmg",
+  "How do updates work?": "如何更新？",
+  "How do I remove Sweepy?": "如何卸载 Sweepy？",
+  "27 MB · Updates itself from inside the app": "27 MB · 在应用内自动更新",
+  "30 MB · No administrator needed": "30 MB · 无需管理员权限",
+  "41 MB · Updates come through new packages": "41 MB · 通过新安装包更新"
 }

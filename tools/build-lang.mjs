@@ -11,7 +11,7 @@ const LANGS = { es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語',
 const PAGES = ['index.html', 'download.html', 'privacy.html'];
 const ORIGIN = 'https://sweepy.sh';
 // text that stays as it is in every language: names, file names, commands
-const SAME = /^(Sweepy|Mac|Windows|Linux|macOS|Mochi|Claude Code|Codex|Cursor|GitHub Copilot|Gemini CLI|OpenCode|Amp|Ollama|LM Studio|Hugging Face|Smart Clean|English|Español|Français|Deutsch|日本語|简体中文|한국어|\.deb · (x86_64|ARM)|\.rpm · (x86_64|ARM)|[\d.]+)$/;
+const SAME = /^(Sweepy|Mac|Windows|Linux|macOS|Mochi|Claude Code|Codex|Cursor|GitHub Copilot|Gemini CLI|OpenCode|Amp|Ollama|LM Studio|Hugging Face|Smart Clean|© 2026 Sweepy|English|Español|Français|Deutsch|日本語|简体中文|한국어|\.deb · (x86_64|ARM)|\.rpm · (x86_64|ARM)|[\d.]+)$/;
 // strings os.js sets at run time
 const OS_STRINGS = ['Download for Mac', 'Download for Windows', 'Download for Linux', 'your Mac.', 'your PC.', 'Linux.', 'your computer.', 'Pick .deb or .rpm below.', 'Sweepy runs on your computer. Send yourself the link.', 'Send to my computer', 'Link copied'];
 
@@ -86,7 +86,7 @@ const alternates = (page) => `<!-- hreflang -->\n${[['en', ''], ...Object.keys(L
 // the English page gets the shared parts too (written back in place, so running this again changes nothing)
 function shared(html, page, lang) {
   html = html.replace(/<!-- hreflang -->[\s\S]*?<!-- \/hreflang -->\n?/, '').replace(/(<link rel="canonical"[^>]*>)/, `$1\n${alternates(page)}`);
-  html = html.replace(/<!-- langs -->[\s\S]*?<!-- \/langs -->/, '').replace(/(<footer>[\s\S]*?<\/nav>)/, `$1${switcher(page, lang)}`);
+  html = html.replace(/<!-- langs -->[\s\S]*?<!-- \/langs -->/, () => switcher(page, lang));
   return html;
 }
 

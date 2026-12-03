@@ -104,5 +104,10 @@
   "Last updated: [date]": "最終更新日：[date]",
   "Privacy · Sweepy": "プライバシー · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepyにはアカウントもトラッキングもなく、スキャン結果がコンピュータの外に出ることはありません。読み取るもの、そしてあなたが選んだときだけ外に出るわずかな情報について説明します。",
-  "Download .dmg": ".dmgをダウンロード"
+  "Download .dmg": ".dmgをダウンロード",
+  "How do updates work?": "アップデートの仕組みは？",
+  "How do I remove Sweepy?": "Sweepyをアンインストールするには？",
+  "27 MB · Updates itself from inside the app": "27 MB · アプリ内で自動アップデート",
+  "30 MB · No administrator needed": "30 MB · 管理者権限は不要",
+  "41 MB · Updates come through new packages": "41 MB · アップデートは新しいパッケージで配布"
 }

@@ -104,5 +104,10 @@
   "Last updated: [date]": "Zuletzt aktualisiert: [date]",
   "Privacy · Sweepy": "Datenschutz · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepy hat kein Konto und kein Tracking, und dein Scan verlässt nie deinen Computer. Was es liest, und das Wenige, das nur auf deinen Wunsch rausgeht.",
-  "Download .dmg": ".dmg laden"
+  "Download .dmg": ".dmg laden",
+  "How do updates work?": "Wie funktionieren Updates?",
+  "How do I remove Sweepy?": "Wie entferne ich Sweepy?",
+  "27 MB · Updates itself from inside the app": "27 MB · Aktualisiert sich in der App",
+  "30 MB · No administrator needed": "30 MB · Keine Administratorrechte nötig",
+  "41 MB · Updates come through new packages": "41 MB · Updates kommen als neue Pakete"
 }
