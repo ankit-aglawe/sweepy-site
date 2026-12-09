@@ -111,5 +111,11 @@
   "30 MB · No administrator needed": "30 MB · 管理者権限は不要",
   "41 MB · Updates come through new packages": "41 MB · アップデートは新しいパッケージで配布",
   "Tidies up after your AI coding tools.": "AIコーディングツールの後片付けをします。",
-  "Free · No account · Your scan stays on your computer": "無料 · アカウント不要 · スキャンはあなたのコンピュータに残ります"
+  "Free · No account · Your scan stays on your computer": "無料 · アカウント不要 · スキャンはあなたのコンピュータに残ります",
+  "Warns before you run out": "容量不足の前にお知らせ",
+  "A quiet check in the background. One heads-up when free space drops under 10 GB.": "バックグラウンドで静かにチェック。空き容量が10 GBを切ったら一度だけお知らせします。",
+  "Scan, clean and stop with <code>sweepy</code>, plus an MCP server for Claude Code, Codex and Pi.": "<code>sweepy</code> でスキャン、削除、停止。Claude Code、Codex、Pi用のMCPサーバーも付いています。",
+  "Why does Sweepy ask for Full Disk Access on Mac?": "MacでSweepyがフルディスクアクセスを求めるのはなぜ？",
+  "macOS keeps the Trash and apps' own caches private. With Full Disk Access, Sweepy can count them too; without it, it scans everything else. Click <b>Allow access</b> in Sweepy and switch it on in the list that opens. Sweepy only reads sizes, and cleans nothing until you say so. Until Sweepy is signed by Apple, macOS may ask again after an update.": "macOSはゴミ箱やアプリ専用のキャッシュを非公開にしています。フルディスクアクセスがあればSweepyはそれらも数えられ、なければそれ以外をすべてスキャンします。Sweepyで<b>アクセスを許可</b>をクリックし、開いたリストでオンにしてください。Sweepyはサイズを読むだけで、あなたが指示するまで何も削除しません。SweepyがAppleの署名を受けるまでは、アップデート後にmacOSが再度確認することがあります。",
+  "On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code, Codex or Pi, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.": "Linuxでは、<code>sweepy</code> をすぐにターミナルで使えます。MacとWindowsでは、Sweepyで<b>設定 → あなた向け → ターミナル</b>を開き、<b>セットアップをコピー</b>をクリックします。Claude Code、Codex、Piでは<b>設定 → AIエージェント向け</b>を使います。エージェントは確認と計画までで、削除には必ずあなたの操作が必要です。"
 }

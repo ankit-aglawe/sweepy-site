@@ -80,6 +80,7 @@ const ICON = {
   plugins: '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
   agents: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+  bell: '<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
   warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
   key: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
   settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -154,8 +155,8 @@ const sz = (x) => (x.frees === 'unknown' ? 'up to ' : '') + fmt(x.bytes); // a V
 const bulkTicks = (root) => [...root.querySelectorAll('.tick[data-id]')].filter((t) => !perm(REG.get(t.dataset.id)));
 const safeTotal = cleanables.filter(smartSafe).reduce((a, x) => a + x.bytes, 0);
 const allTotal = cleanables.filter((x) => !x.subsetOf).reduce((a, x) => a + x.bytes, 0); // old-log items are inside their folder's size
-const ALERT_IC = { // Lucide: triangle-alert, activity, key-round
-  warn: svg('warn', 20), pulse: svg('processes', 20), key: svg('key', 20) };
+const ALERT_IC = { // Lucide: triangle-alert, activity, key-round, bell
+  bell: svg('bell', 20), warn: svg('warn', 20), pulse: svg('processes', 20), key: svg('key', 20) };
 const AI_GROUPS = ['Claude', 'Codex', 'Gemini', 'Models', 'Kimi', 'OpenCode', 'Cline', 'Continue', 'Goose', 'Aider', 'Chat Apps'];
 const mcpDupes = (() => { const c = {}; S.ai.mcp.forEach((m) => (c[m.name] = (c[m.name] || 0) + 1)); return c; })();
 // which AI tool session started a process: open (with its chat), closed (a leftover), or unknown tool
@@ -222,9 +223,11 @@ function home() {
       <div><b>${freeze ? 'Your Mac may freeze soon' : `${leftN} leftover process${leftN > 1 ? 'es' : ''} · ${fmt(leftRss)} of memory`}</b>
       <p>${freeze ? `Swap is ${fmt(m.swapUsed)} of ${fmt(m.swapTotal)} with only ${fmt(dk.free)} of disk free.${leftN ? ` ${leftN} leftover processes hold ${fmt(leftRss)}.` : ' Free some disk below.'}` : 'The AI tool session or parent that started them has ended, so nothing is using them.'}</p></div>
       ${leftN ? `<a class="btn ghost sm" href="#sessions">See</a>` : ''}${freeze ? '' : `<button class="btn ghost sm" data-dismiss-left="${esc(JSON.stringify(leftovers.map((l) => l.id)))}">Dismiss</button>`}</section>` : '';
+  // the Trash counts in the headline (files you already threw away), but stays unticked in Smart Clean: emptying is permanent
+  const headTotal = safeTotal + (macJunk.find((x) => x.id === 'mac-trash')?.bytes || 0);
   const hero = `<section class="card hero a-hero"><div class="hero-text">
-      <h2>Free up <em>${fmt(safeTotal)}</em> safely</h2>
-      <p>${fmt(allTotal)} found in ${cleanables.length} places. ${fmt(allTotal - safeTotal)} holds things you may want, so it waits for you to look.</p>
+      <h2>Free up <em>${fmt(headTotal)}</em> safely</h2>
+      <p>${fmt(allTotal)} found in ${cleanables.length} places. ${fmt(allTotal - headTotal)} holds things you may want, so it waits for you to look.</p>
       <div class="hero-actions"><button class="btn yellow" data-clean="safe">🧹 Smart Clean</button><a class="btn glass" href="#caches">Review everything</a></div></div>
     ${dk ? diskGauge(dk) : ''}</section>`;
 
@@ -278,7 +281,14 @@ function home() {
     kit: card('AI Toolkit', toolkit, { cls: 'a-kit', icon: svg('ai'), end: `<a class="arrow" href="#skills" aria-label="Open AI tools">${svg('arrow')}</a>` }),
     space: card(`Space by Type <small>of ${fmt(allTotal)} found</small>`, bars, { cls: 'a-space', icon: svg('projects') }) };
   const shown = CARDS.filter(([id]) => !hidden.has(id));
-  return `${alert}<div class="dash${hidden.size ? ' free' : ''}">${shown.map(([id]) => parts[id]).join('')}</div>`;
+  const offer = !alert && APP && DW && !DW.on && !dwAsked() ? `<section class="card alert blue"><span class="alert-ic">${ALERT_IC.bell}</span>
+      <div><b>Want a heads-up when disk space runs low?</b><p>Sweepy can check in the background and send one notification when less than 10 GB is free.</p></div>
+      <button class="btn yellow sm" data-dw-offer="on">Turn on</button><button class="btn ghost sm" data-dw-offer="off">No thanks</button></section>` : '';
+  // no Full Disk Access: Trash and the caches inside app sandboxes can't be seen, so say so and offer the switch (Mac app only)
+  const fda = !alert && APP && !LINUX && S.access?.fullDisk === false && !localStorage.getItem('sweepy-fda-later') ? `<section class="card alert blue"><span class="alert-ic">${ALERT_IC.key}</span>
+      <div><b>Sweepy can’t see your Trash yet</b><p>Without Full Disk Access it can’t look inside the Trash or apps’ own caches, so there may be more to free. Turn Sweepy on in the list that opens.</p></div>
+      <button class="btn yellow sm" data-fda-ask="open">Allow access</button><button class="btn ghost sm" data-fda-ask="later">Not now</button></section>` : '';
+  return `${alert || fda || offer}<div class="dash${hidden.size ? ' free' : ''}">${shown.map(([id]) => parts[id]).join('')}</div>`;
 }
 
 function docker() {
@@ -1069,9 +1079,10 @@ function renderPlan() {
   $('#run-now').textContent = stops ? 'Stop now' : tot ? `Clean ${fmt(tot)}` : 'Clean now';
   const needsPw = chosen.some((i) => i.action?.kind === 'admin');
   const nPerm = chosen.filter(perm).length, trashed = chosen.filter((i) => i.action?.kind === 'trash').reduce((a, i) => a + known(i), 0);
-  $('#dlg-note').textContent = ow((nPerm ? `⚠ ${nPerm} permanent item${nPerm > 1 ? 's are' : ' is'} deleted for good, not moved to the Trash. ` : '') + (trashed ? `${fmt(trashed)} goes to the Trash: it's freed when you empty the Trash. ` : '')
-    + (needsPw ? 'macOS will ask for your password once, for the 🔒 items. ' : '') + (APP ? (plan === cleanables ? 'Safe items are ticked for you. ' : '') + 'Open a category to see each item: Careful ones go to the Trash so you can put them back; Permanent ones are gone for good.'
-    : "A web page can't delete files itself: copy the commands and paste them into Terminal, or use the Sweepy Mac app."));
+  // only what you'd want to know before pressing Clean; " · " parts are translated one by one
+  const note = APP ? [nPerm && `⚠ Deletes ${nPerm} item${nPerm > 1 ? 's' : ''} for good`, trashed && `Moves ${fmt(trashed)} to the Trash`, needsPw && 'macOS asks for your password once'].filter(Boolean).join(' · ')
+    : "A web page can't delete files itself: copy the commands and paste them into Terminal, or use the Sweepy Mac app.";
+  $('#dlg-note').textContent = ow(note); $('#dlg-note').hidden = !note;
   $('#dlg-note').classList.toggle('warn-note', !!nPerm);
 }
 $('#dlg-list').addEventListener('change', (e) => {
@@ -1079,7 +1090,7 @@ $('#dlg-list').addEventListener('change', (e) => {
   if (t.dataset.pi) t.checked ? planSel.add(t.dataset.pi) : planSel.delete(t.dataset.pi);
   if (t.dataset.pg) plan.filter((i) => (i.group || 'Other') === t.dataset.pg).forEach((i) => (t.checked ? planSel.add(i.id) : planSel.delete(i.id)));
   const open = [...$('#dlg-list').querySelectorAll('details[open] [data-pg]')].map((c) => c.dataset.pg);
-  renderPlan();
+  renderPlan(); translate($('#clean')); // ticking re-renders the plan: translate again (it was English after the first tick)
   $('#dlg-list').querySelectorAll('[data-pg]').forEach((c) => { if (open.includes(c.dataset.pg)) c.closest('details').open = true; });
 });
 $('#dlg-list').addEventListener('click', (e) => { if (e.target.matches('summary input')) e.stopPropagation(); });
@@ -1124,6 +1135,9 @@ document.addEventListener('click', (e) => {
   if (cc) return cleanIds([...cc.closest('.card').querySelectorAll('.tick[data-id]:checked')].map((t) => t.dataset.id));
   const cl = e.target.closest('[data-clean-list]');
   if (cl) { if ($('#inspect').open) $('#inspect').close(); return cleanIds(cl.dataset.cleanList.split('|').filter(Boolean)); } // from a detail sheet: the plan replaces it
+  const fa = e.target.closest('[data-fda-ask]');
+  if (fa) { if (fa.dataset.fdaAsk === 'later') { try { localStorage.setItem('sweepy-fda-later', '1'); } catch {} return void fa.closest('.alert')?.remove(); }
+    fdaWait = true; return void APP.invoke('open_full_disk_access').catch((err) => toast(String(err))); }
   const dis = e.target.closest('[data-dismiss-left]');
   if (dis) { try { localStorage.setItem('sweepy-left-dismissed', dis.dataset.dismissLeft); } catch {} return void dis.closest('.alert')?.remove(); }
   const portBtn = e.target.closest('[data-port]');
@@ -1226,12 +1240,18 @@ function syncCards() {
     $('#view [data-selall-page]').textContent = bulk.length && bulk.every((t) => t.checked) ? 'Unselect all' : `Select all ${bulk.length}`;
   }
 }
-$('#rescan').innerHTML = svg('refresh', 16);
+// back from System Settings after Allow access (here or in Settings): scan again so the Trash shows up
+let fdaWait = false;
+window.addEventListener('focus', () => { if (fdaWait) { fdaWait = false; $('#rescan').click(); } });
+$('#rescan .scan-ic').innerHTML = svg('refresh', 16);
+// the button is the progress bar: it fills over as long as the last scan took (scans report no steps), then reloads
 $('#rescan').addEventListener('click', async (e) => {
   if (!APP) return toast('This page shows the scan from ' + new Date(S.scannedAt).toLocaleString(document.documentElement.lang) + '. The Mac app rescans live.');
-  const b = e.currentTarget; b.classList.add('spin'); b.disabled = true; $('#scanned').textContent = ow('Scanning your Mac…');
-  try { await APP.invoke('rescan'); location.reload(); }
-  catch (err) { $('#scanned').textContent = String(err).slice(0, 80); b.classList.remove('spin'); b.disabled = false; }
+  const b = e.currentTarget, l = b.querySelector('.scan-l'), was = l.textContent, t0 = Date.now();
+  b.style.setProperty('--scan-ms', (+localStorage.getItem('sweepy-scan-ms') || 20000) + 'ms');
+  b.classList.add('spin'); b.disabled = true; b.style.minWidth = b.offsetWidth + 'px'; l.textContent = t('Scanning…') || 'Scanning…'; requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('filling')));
+  try { await APP.invoke('rescan'); try { localStorage.setItem('sweepy-scan-ms', Date.now() - t0); } catch {} b.classList.add('done'); setTimeout(() => location.reload(), 250); }
+  catch (err) { toast(String(err).slice(0, 140)); l.textContent = was; b.style.minWidth = ''; b.classList.remove('spin', 'filling'); b.disabled = false; }
 });
 $('#q').addEventListener('input', filter);
 // ⌘K or ⌘F jumps to search from anywhere; Esc clears it
@@ -1274,10 +1294,13 @@ function settingsView() {
       + row('Language', `<select class="set-in" id="lang">${LANGS.map(([v, l]) => `<option value="${v}" ${langPref() === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`))}
     ${group('Risk scan', ss + row('AI review', seg('data-scanner', SCANNERS(), mode)) + aiState + key + note(SS ? 'Used for MCP servers and second opinions. It runs on your own plan or key.' : 'Used for every risk scan. It runs on your own plan or key.')
       + row('Saved results', results ? `${results} <button class="link-btn" data-set="clear-results">Clear</button>` : '<span class="muted">None</span>'))}
-    ${APP && !LINUX ? group('Permissions', row('Full Disk Access', '<button class="btn ghost sm" data-set="fda">Open</button>')) : ''}
-    ${group('For AI agents', [['claude-code', 'claude', 'Claude Code'], ['codex', 'codex', 'Codex']].filter(([h]) => hasHarness(h) || !APP).map(([h, t, l]) => row(l, sweepyIn(h) ? '<span class="tag green">✓ Added</span>' : APP ? `<button class="btn ghost sm" data-agent="${t}">Add Sweepy</button>` : `<button class="btn ghost sm" data-cmd="${esc(`${t} mcp add sweepy -- ${shq(CLI)} mcp`)}">Copy command</button>`)).join('')
+    ${APP && !LINUX ? group('Permissions', row('Full Disk Access', S.access?.fullDisk ? '<span class="tag green">✓ On</span>' : '<button class="btn ghost sm" data-set="fda">Allow access</button>')) : ''}
+    ${group('For AI agents', [['claude-code', 'claude', 'Claude Code'], ['codex', 'codex', 'Codex'], ['pi', 'pi', 'Pi']].filter(([h]) => hasHarness(h) || !APP).map(([h, t, l]) => row(l, sweepyIn(h) ? '<span class="tag green">✓ Added</span>' : APP ? `<button class="btn ghost sm" data-agent="${t}">Add Sweepy</button>` : `<button class="btn ghost sm" data-cmd="${esc(`${t} mcp add sweepy -- ${shq(CLI)} mcp`)}">Copy command</button>`)).join('')
       + row('Other apps', `<button class="btn ghost sm" data-cmd="${esc(JSON.stringify({ mcpServers: { sweepy: { command: CLI, args: ['mcp'] } } }, null, 2))}">Copy MCP config</button>`))}
     ${group('For you', row('Terminal', `<code class="set-code">sweepy scan</code><button class="btn ghost sm" data-cmd="${esc(document.documentElement.classList.contains('windows') ? `Add-Content $PROFILE 'Set-Alias sweepy "${CLI.replace(/["'`$]/g, '')}"'` : `echo "alias sweepy='\\"${CLI.replace(/["'$`\\]/g, '')}\\"'" >> ~/.zshrc`)}">Copy setup</button>`))}
+    ${APP && DW ? group('Low disk warning', row('Warn me when disk space is low', seg('data-dw', [['on', 'On'], ['off', 'Off']], DW.on ? 'on' : 'off'))
+      + (DW.on ? row('Start Sweepy when I log in', seg('data-dw-login', [['on', 'On'], ['off', 'Off']], DW.login ? 'on' : 'off')) : '')
+      + note(`${fmt(DW.free)} free now. Sweepy checks every 30 minutes and sends one notification when less than 10 GB is free. While this is on, it stays in the menu bar after you close the window.`)) : ''}
     ${APP ? group('Updates', row('Check for updates', seg('data-upd', [['on', 'On'], ['off', 'Off']], updPref())) + (UPD ? row(`Sweepy ${esc(UPD)} is ready`, '<button class="btn yellow sm" data-set="update">Update and restart</button>') : '')) : ''}
     ${group('About', row('Welcome', '<button class="btn ghost sm" data-set="welcome">Show again</button>') + row('Version', APP_VER || 'Website demo') + row('Last scan', `${new Date(S.scannedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' })}${APP ? ' <button class="link-btn" data-set="rescan">Scan again</button>' : ''}`))}
   </section>`;
@@ -1291,11 +1314,23 @@ function showWelcome() {
   go.disabled = false; go.querySelector('[data-t]').textContent = 'Got it';
   translate(o); o.hidden = false;
   go.onclick = () => { o.hidden = true; o.classList.remove('welcome', 'welcome-only'); go.onclick = null; };
-  $('#fs-fda').onclick = () => APP?.invoke('open_full_disk_access').catch(() => {});
+  $('#fs-fda').onclick = () => { fdaWait = true; APP?.invoke('open_full_disk_access').catch(() => {}); };
 }
 // updates: one quiet check of sweepy.sh a few seconds after launch (the only call Sweepy makes on its own; can be turned off)
 let UPD = null;
 let APP_VER = ''; window.__TAURI__?.app?.getVersion?.().then((v) => { APP_VER = v; if (current === 'settings') render(); }, () => {}); // from tauri.conf.json, the one place it's set
+// low-disk warning (watch.rs): its state comes from the app; the notification and tray menu get this page's language
+let DW = null;
+const dwAsked = () => { try { return !!localStorage.getItem('sweepy-dw-asked'); } catch { return true; } };
+const loadDW = () => APP?.invoke('disk_watch').then((d) => { DW = d; if (current === 'settings' || current === 'home') render(); }, () => {});
+loadDW();
+async function setDW(on, login) {
+  const w = (s) => ow(t(s) || s);
+  const words = { title: w('Disk space is low'), body: w('Only {n} left. Open Sweepy to see what you can clear.'), free: w('{n} free'), open: w('Open Sweepy'), quit: w('Quit Sweepy') };
+  try { localStorage.setItem('sweepy-dw-asked', '1'); } catch {}
+  try { await APP.invoke('set_disk_watch', { on, login, words }); if (on && !DW?.on) toast('Low disk warning is on'); } catch (err) { toast(String(err).slice(0, 140)); }
+  await loadDW(); render();
+}
 const updPref = () => { try { return localStorage.getItem('sweepy-updates') || 'on'; } catch { return 'on'; } };
 function checkUpdate() { if (!APP || updPref() === 'off') return; APP.invoke('update_check').then((v) => { if (!v) return; UPD = v; toast(`Sweepy ${v} is ready. Settings → Update`); if (current === 'settings') render(); }, () => {}); }
 setTimeout(checkUpdate, 5000);
@@ -1322,6 +1357,12 @@ $('#settings').addEventListener('click', openSettings);
 document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === ',') { e.preventDefault(); openSettings(); } });
 $('#view').addEventListener('change', (e) => { if (e.target.id === 'lang') { try { localStorage.setItem('sweepy-lang', e.target.value); } catch {} location.reload(); return; } if (e.target.id === 'ai-provider') { keyProv = e.target.value; render(); } if (e.target.id === 'ai-base') keyHint(); });
 $('#view').addEventListener('click', async (e) => {
+  const dw = e.target.closest('[data-dw],[data-dw-login],[data-dw-offer]');
+  if (dw) {
+    if (dw.dataset.dwOffer === 'off') { try { localStorage.setItem('sweepy-dw-asked', '1'); } catch {} return render(); }
+    const on = dw.dataset.dw ? dw.dataset.dw === 'on' : dw.dataset.dwOffer ? true : DW.on, login = dw.dataset.dwLogin ? dw.dataset.dwLogin === 'on' : !!DW?.login;
+    return setDW(on, login);
+  }
   const up = e.target.closest('[data-upd]');
   if (up) { try { localStorage.setItem('sweepy-updates', up.dataset.upd); } catch {} if (up.dataset.upd === 'on') checkUpdate(); return render(); }
   const th = e.target.closest('[data-theme-set]');
@@ -1338,7 +1379,7 @@ $('#view').addEventListener('click', async (e) => {
   const what = b.dataset.set;
   if (what === 'clear-results') { try { localStorage.removeItem('sweepy-ai-results'); } catch {} render(); }
   else if (what === 'forget-key') { try { await APP.invoke('ai_key_clear', { provider: aiConf()?.provider || 'anthropic' }); localStorage.removeItem('sweepy-ai'); } catch (err) { toast(String(err)); } setMode = null; render(); }
-  else if (what === 'fda') APP.invoke('open_full_disk_access').catch((err) => toast(String(err)));
+  else if (what === 'fda') (fdaWait = true, APP.invoke('open_full_disk_access')).catch((err) => toast(String(err)));
   else if (what === 'rescan') $('#rescan').click();
   else if (what === 'welcome') showWelcome();
   else if (what === 'update') { b.disabled = true; b.textContent = 'Updating…'; APP.invoke('update_install').catch((err) => { toast(String(err)); b.disabled = false; b.textContent = 'Update and restart'; }); }
@@ -1408,7 +1449,7 @@ $('#sb-disk').innerHTML = (dk ? `<div class="sb-label"><h6>Storage</h6><div clas
 const hr = new Date().getHours();
 { const part = hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening', g = t('Good ' + part);
   if (g) document.querySelector('.hello h1').innerHTML = `<b>${esc(g)}</b> 👋`; else $('#hello-name').textContent = part; }
-$('#scanned').textContent = (t('Scanned') || 'Scanned') + ' ' + new Date(S.scannedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
+$('#rescan').title = (t('Scanned') || 'Scanned') + ' ' + new Date(S.scannedAt).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
 const todo = cleanables.filter((c) => c.bytes > 100e6).length + forgotten.length;
 render();
 document.documentElement.classList.add('ready');

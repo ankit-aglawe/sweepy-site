@@ -111,5 +111,11 @@
   "30 MB · No administrator needed": "30 MB · 无需管理员权限",
   "41 MB · Updates come through new packages": "41 MB · 通过新安装包更新",
   "Tidies up after your AI coding tools.": "为你的 AI 编程工具收拾残局。",
-  "Free · No account · Your scan stays on your computer": "免费 · 无需账号 · 扫描结果只留在你的电脑上"
+  "Free · No account · Your scan stays on your computer": "免费 · 无需账号 · 扫描结果只留在你的电脑上",
+  "Warns before you run out": "空间快用完前提醒你",
+  "A quiet check in the background. One heads-up when free space drops under 10 GB.": "在后台安静检查。可用空间低于 10 GB 时只提醒一次。",
+  "Scan, clean and stop with <code>sweepy</code>, plus an MCP server for Claude Code, Codex and Pi.": "用 <code>sweepy</code> 扫描、清理和停止进程，还有给 Claude Code、Codex 和 Pi 的 MCP 服务器。",
+  "Why does Sweepy ask for Full Disk Access on Mac?": "为什么 Sweepy 在 Mac 上要完全磁盘访问权限？",
+  "macOS keeps the Trash and apps' own caches private. With Full Disk Access, Sweepy can count them too; without it, it scans everything else. Click <b>Allow access</b> in Sweepy and switch it on in the list that opens. Sweepy only reads sizes, and cleans nothing until you say so. Until Sweepy is signed by Apple, macOS may ask again after an update.": "macOS 会把废纸篓和应用自己的缓存设为私有。有了完全磁盘访问权限，Sweepy 也能统计它们；没有的话，它会扫描其余所有内容。在 Sweepy 里点击<b>允许访问</b>，然后在打开的列表中打开它。Sweepy 只读取大小，你确认之前不会清理任何东西。在 Sweepy 获得 Apple 签名之前，macOS 可能会在更新后再次询问。",
+  "On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code, Codex or Pi, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.": "在 Linux 上，<code>sweepy</code> 装好就能在终端里用。在 Mac 和 Windows 上，打开 Sweepy 的<b>设置 → 给你 → 终端</b>，点击<b>复制安装命令</b>。要给 Claude Code、Codex 或 Pi 用，打开<b>设置 → 给 AI 智能体</b>：智能体可以查看和制定计划，清理始终要由你来确认。"
 }

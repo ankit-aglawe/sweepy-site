@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sweepy.sh/ja/download.html">
 <!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=24">
+<link rel="stylesheet" href="/site.css?v=25">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -96,7 +96,7 @@ sudo dnf install ./Sweepy-*.rpm</pre></li>
 
   <section class="dl-sec term" id="terminal">
     <div><h2>ターミナルから使う</h2>
-      <p>Linuxでは、<code>sweepy</code> をすぐにターミナルで使えます。MacとWindowsでは、Sweepyで<b>設定 → あなた向け → ターミナル</b>を開き、<b>セットアップをコピー</b>をクリックします。Claude CodeやCodexでは<b>設定 → AIエージェント向け</b>を使います。エージェントは確認と計画までで、削除には必ずあなたの操作が必要です。</p></div>
+      <p>Linuxでは、<code>sweepy</code> をすぐにターミナルで使えます。MacとWindowsでは、Sweepyで<b>設定 → あなた向け → ターミナル</b>を開き、<b>セットアップをコピー</b>をクリックします。Claude Code、Codex、Piでは<b>設定 → AIエージェント向け</b>を使います。エージェントは確認と計画までで、削除には必ずあなたの操作が必要です。</p></div>
     <pre>sweepy scan     # what's using space and memory
 sweepy clean    # pick, confirm, clean</pre>
   </section>
@@ -108,6 +108,8 @@ sweepy clean    # pick, confirm, clean</pre>
         <p>AppleとMicrosoftの署名証明書には毎年費用がかかりますが、Sweepyは無料です。警告はアプリがまだ署名されていないという意味で、何かが見つかったわけではありません。ダウンロードを確かめたい場合は、<a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>リリースページ</a>で各ファイルのSHA-256チェックサムを確認できます。</p></details>
       <details><summary>アップデートの仕組みは？</summary>
         <p>MacとWindowsでは、Sweepyは起動から数秒後にアップデートを確認し、設定に<b>アップデートして再起動</b>を表示します。アップデートはすべて署名されており、署名のないものは受け付けません。Linuxでは、最初と同じ方法で新しいパッケージをインストールしてください。確認は 設定 → アップデート でオフにできます。</p></details>
+      <details><summary>MacでSweepyがフルディスクアクセスを求めるのはなぜ？</summary>
+        <p>macOSはゴミ箱やアプリ専用のキャッシュを非公開にしています。フルディスクアクセスがあればSweepyはそれらも数えられ、なければそれ以外をすべてスキャンします。Sweepyで<b>アクセスを許可</b>をクリックし、開いたリストでオンにしてください。Sweepyはサイズを読むだけで、あなたが指示するまで何も削除しません。SweepyがAppleの署名を受けるまでは、アップデート後にmacOSが再度確認することがあります。</p></details>
       <details><summary>Sweepyをアンインストールするには？</summary>
         <p><b>Mac：</b>アプリケーションフォルダからゴミ箱へドラッグします。<b>Windows：</b>設定 → アプリ → Sweepy → アンインストール。<b>Linux：</b><code>sudo apt remove sweepy</code> または <code>sudo dnf remove sweepy</code>。保存されたスキャン結果は、削除するまでアプリのデータフォルダに残ります。</p></details>
     </div>

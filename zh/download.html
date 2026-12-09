@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sweepy.sh/zh/download.html">
 <!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=24">
+<link rel="stylesheet" href="/site.css?v=25">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -96,7 +96,7 @@ sudo dnf install ./Sweepy-*.rpm</pre></li>
 
   <section class="dl-sec term" id="terminal">
     <div><h2>在终端中使用</h2>
-      <p>在 Linux 上，<code>sweepy</code> 装好就能在终端里用。在 Mac 和 Windows 上，打开 Sweepy 的<b>设置 → 给你 → 终端</b>，点击<b>复制安装命令</b>。要给 Claude Code 或 Codex 用，打开<b>设置 → 给 AI 智能体</b>：智能体可以查看和制定计划，清理始终要由你来确认。</p></div>
+      <p>在 Linux 上，<code>sweepy</code> 装好就能在终端里用。在 Mac 和 Windows 上，打开 Sweepy 的<b>设置 → 给你 → 终端</b>，点击<b>复制安装命令</b>。要给 Claude Code、Codex 或 Pi 用，打开<b>设置 → 给 AI 智能体</b>：智能体可以查看和制定计划，清理始终要由你来确认。</p></div>
     <pre>sweepy scan     # what's using space and memory
 sweepy clean    # pick, confirm, clean</pre>
   </section>
@@ -108,6 +108,8 @@ sweepy clean    # pick, confirm, clean</pre>
         <p>Apple 和 Microsoft 的签名证书每年都要花钱，而 Sweepy 是免费的。这个警告只表示应用还没签名，并不代表发现了什么问题。想核对下载的文件，可以在<a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>发布页面</a>找到每个文件的 SHA-256 校验和。</p></details>
       <details><summary>如何更新？</summary>
         <p>在 Mac 和 Windows 上，Sweepy 打开几秒后会检查更新，并在设置中显示<b>更新并重启</b>。每个更新都有签名，没有签名的更新 Sweepy 会拒绝安装。在 Linux 上，按第一次的方式安装新包即可。可在 设置 → 更新 中关闭检查。</p></details>
+      <details><summary>为什么 Sweepy 在 Mac 上要完全磁盘访问权限？</summary>
+        <p>macOS 会把废纸篓和应用自己的缓存设为私有。有了完全磁盘访问权限，Sweepy 也能统计它们；没有的话，它会扫描其余所有内容。在 Sweepy 里点击<b>允许访问</b>，然后在打开的列表中打开它。Sweepy 只读取大小，你确认之前不会清理任何东西。在 Sweepy 获得 Apple 签名之前，macOS 可能会在更新后再次询问。</p></details>
       <details><summary>如何卸载 Sweepy？</summary>
         <p><b>Mac：</b>把它从“应用程序”拖到废纸篓。<b>Windows：</b>设置 → 应用 → Sweepy → 卸载。<b>Linux：</b><code>sudo apt remove sweepy</code> 或 <code>sudo dnf remove sweepy</code>。保存的扫描结果会留在应用数据文件夹里，直到你删除它。</p></details>
     </div>

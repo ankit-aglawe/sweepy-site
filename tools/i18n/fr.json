@@ -111,5 +111,11 @@
   "30 MB · No administrator needed": "30 Mo · Pas besoin d’administrateur",
   "41 MB · Updates come through new packages": "41 Mo · Les mises à jour arrivent en nouveaux paquets",
   "Tidies up after your AI coding tools.": "Fait le ménage derrière vos outils de code IA.",
-  "Free · No account · Your scan stays on your computer": "Gratuit · Sans compte · Votre analyse reste sur votre ordinateur"
+  "Free · No account · Your scan stays on your computer": "Gratuit · Sans compte · Votre analyse reste sur votre ordinateur",
+  "Warns before you run out": "Prévient avant que tu manques de place",
+  "A quiet check in the background. One heads-up when free space drops under 10 GB.": "Une vérification discrète en arrière-plan. Une seule alerte quand l’espace libre passe sous 10 Go.",
+  "Scan, clean and stop with <code>sweepy</code>, plus an MCP server for Claude Code, Codex and Pi.": "Analyse, nettoie et arrête avec <code>sweepy</code>, plus un serveur MCP pour Claude Code, Codex et Pi.",
+  "Why does Sweepy ask for Full Disk Access on Mac?": "Pourquoi Sweepy demande l’accès complet au disque sur Mac ?",
+  "macOS keeps the Trash and apps' own caches private. With Full Disk Access, Sweepy can count them too; without it, it scans everything else. Click <b>Allow access</b> in Sweepy and switch it on in the list that opens. Sweepy only reads sizes, and cleans nothing until you say so. Until Sweepy is signed by Apple, macOS may ask again after an update.": "macOS garde privées la Corbeille et les caches propres aux apps. Avec l’accès complet au disque, Sweepy peut aussi les compter ; sans lui, il analyse tout le reste. Clique sur <b>Autoriser l’accès</b> dans Sweepy et active-le dans la liste qui s’ouvre. Sweepy ne lit que des tailles et ne nettoie rien sans ton accord. Tant que Sweepy n’est pas signé par Apple, macOS peut redemander après une mise à jour.",
+  "On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code, Codex or Pi, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.": "Sur Linux, <code>sweepy</code> marche tout de suite dans un terminal. Sur Mac et Windows, ouvre <b>Réglages → Pour toi → Terminal</b> dans Sweepy et clique sur <b>Copier l’installation</b>. Pour Claude Code, Codex ou Pi, utilise <b>Réglages → Pour les agents IA</b> : les agents peuvent regarder et planifier, le nettoyage passe toujours par toi."
 }

@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sweepy.sh/download.html">
 <!-- /hreflang -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 24 180 162'%3E%3Cpath d='M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z' fill='%23B7A3FF'/%3E%3Cpath d='M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0' fill='none' stroke='%231C1530' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='58' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3Cellipse cx='142' cy='127' rx='14' ry='8' fill='%23FF7A9C'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=24">
+<link rel="stylesheet" href="/site.css?v=25">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -96,7 +96,7 @@ sudo dnf install ./Sweepy-*.rpm</pre></li>
 
   <section class="dl-sec term" id="terminal">
     <div><h2>Use it from the terminal</h2>
-      <p>On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code or Codex, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p></div>
+      <p>On Linux, <code>sweepy</code> works in a terminal right away. On Mac and Windows, open <b>Settings → For you → Terminal</b> in Sweepy and click <b>Copy setup</b>. For Claude Code, Codex or Pi, use <b>Settings → For AI agents</b>: agents can look and plan, cleaning always needs you.</p></div>
     <pre>sweepy scan     # what's using space and memory
 sweepy clean    # pick, confirm, clean</pre>
   </section>
@@ -108,6 +108,8 @@ sweepy clean    # pick, confirm, clean</pre>
         <p>Signing certificates from Apple and Microsoft cost money each year, and Sweepy is free. The warning only means the app isn't signed yet, not that anything was found. Every file has a SHA-256 checksum on the <a href="https://github.com/ankit-aglawe/sweepy/releases/latest" data-release-link>release page</a> if you want to check your download.</p></details>
       <details><summary>How do updates work?</summary>
         <p>On Mac and Windows, Sweepy checks a few seconds after it opens and shows <b>Update and restart</b> in Settings. Every update is signed, and Sweepy refuses one that isn't. On Linux, install the new package the same way as the first. Turn the check off in Settings → Updates.</p></details>
+      <details><summary>Why does Sweepy ask for Full Disk Access on Mac?</summary>
+        <p>macOS keeps the Trash and apps' own caches private. With Full Disk Access, Sweepy can count them too; without it, it scans everything else. Click <b>Allow access</b> in Sweepy and switch it on in the list that opens. Sweepy only reads sizes, and cleans nothing until you say so. Until Sweepy is signed by Apple, macOS may ask again after an update.</p></details>
       <details><summary>How do I remove Sweepy?</summary>
         <p><b>Mac:</b> drag it from Applications to the Trash. <b>Windows:</b> Settings → Apps → Sweepy → Uninstall. <b>Linux:</b> <code>sudo apt remove sweepy</code> or <code>sudo dnf remove sweepy</code>. Its saved scan stays in your app data folder until you delete it.</p></details>
     </div>

@@ -69,14 +69,13 @@
         </div>
         <label class="search" role="search">
           <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Search caches, containers, skills and more" aria-label="Search">
+          <input id="q" type="search" placeholder="Search caches, containers, skills and more" aria-label="Search" aria-keyshortcuts="Meta+K">
           <button type="button" class="find-btn" id="find" aria-label="What are you looking for?" aria-haspopup="menu" aria-expanded="false" aria-controls="find-menu"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></button>
           <div class="find-menu" id="find-menu" role="menu" aria-label="What are you looking for?" hidden></div>
         </label>
         <div class="me">
+          <button class="scan-btn" id="rescan" title="Scan again"><span class="scan-fill"></span><span class="scan-ic"></span><span class="scan-l" data-t="Scan">Scan</span></button>
           <button class="icon-btn" id="settings" title="Settings (⌘,)" aria-label="Settings"></button>
-          <button class="icon-btn" id="rescan" title="Scan again" aria-label="Scan again"></button>
-          <span class="me-text"><b>This Mac</b><small id="scanned"></small></span>
         </div>
       </div>
       <nav class="tabs mobile-only" id="tabs"></nav>
