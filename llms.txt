@@ -1,0 +1,31 @@
+# Sweepy
+
+> Sweepy is a free, open-source (MIT) disk and memory cleaner for Mac, Windows and Linux, made for developers who use AI coding tools. It finds what Claude Code, Codex, Cursor and other dev tools leave behind (old chats, downloaded models, caches, Docker data, node_modules, forgotten dev servers, risky add-ons) and cleans only what the user picks.
+
+Key facts:
+
+- Platforms: macOS 13+ on Apple Silicon (.dmg), Windows 10 and 11 64-bit (setup.exe, no admin needed), Linux x86_64 and ARM (.deb and .rpm).
+- Price: free. License: MIT. Source: https://github.com/ankit-aglawe/sweepy
+- Privacy: no account, no telemetry, no uploads. The scan stays on the user's computer.
+- Safety: the user always sees the plan first (what goes, how big, what happens next). Careful items go to the Trash and can be restored; permanent deletions are marked before the user confirms.
+- Features: Smart Clean, forgotten dev servers (processes whose AI session has ended), skill / MCP server / plugin checks for warning signs, which servers AI apps talk to plus their sharing switches, hidden space in Docker and VM disks, low-disk warning, stale project build folders, startup items and ports.
+- Command line: `sweepy scan`, `sweepy processes`, `sweepy audit`, `sweepy clean`, `sweepy privacy`.
+- For AI agents: `sweepy mcp` is a read-only MCP server (`claude mcp add sweepy -- sweepy mcp`). Agents can look and plan; cleaning always needs the user.
+- Languages: English, Spanish, French, German, Japanese, Chinese, Korean.
+
+## Pages
+
+- [Home](https://sweepy.sh/): what Sweepy does, with screenshots and an embedded live demo
+- [Download](https://sweepy.sh/download.html): the right installer for each computer, and the latest release
+- [Privacy](https://sweepy.sh/privacy.html): what Sweepy reads, and the few things that leave the computer only when the user chooses
+- [Live demo](https://sweepy.sh/demo.html): the real app UI running on a made-up scan, usable in the browser without installing
+
+## Source and support
+
+- [GitHub repository](https://github.com/ankit-aglawe/sweepy): source code, README, build instructions
+- [Releases](https://github.com/ankit-aglawe/sweepy/releases/latest): installers for every platform
+- [Issues](https://github.com/ankit-aglawe/sweepy/issues): bug reports and feature requests
+
+## Optional
+
+- Translated pages: [Español](https://sweepy.sh/es/), [Français](https://sweepy.sh/fr/), [Deutsch](https://sweepy.sh/de/), [日本語](https://sweepy.sh/ja/), [简体中文](https://sweepy.sh/zh/), [한국어](https://sweepy.sh/ko/)
