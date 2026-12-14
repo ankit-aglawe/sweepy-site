@@ -43,7 +43,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=25">
+<link rel="stylesheet" href="/site.css?v=26">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mochi" viewBox="10 18 180 180"><path d="M100 34C152 34 182 72 183 120C184 162 150 180 100 180C50 180 16 162 17 120C18 72 48 34 100 34Z" fill="#B7A3FF"/><path d="M71 109q10-11 20 0M109 109q10-11 20 0M89 127q11 9 22 0" fill="none" stroke="#1C1530" stroke-width="7" stroke-linecap="round"/><ellipse cx="58" cy="127" rx="14" ry="8" fill="#FF7A9C"/><ellipse cx="142" cy="127" rx="14" ry="8" fill="#FF7A9C"/></symbol>
@@ -61,7 +61,7 @@
     <p>Old chats, models, <code style="font-size:.92em">node_modules</code>, Docker leftovers and forgotten servers. Found in a minute, cleaned only when you say.</p>
     <!-- the real app UI with made-up data (demo.html, refreshed by tools/sync-demo.mjs); app mode = no promo frame -->
     <div class="demo-frame"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="viewport"><iframe src="/demo.html?app=1&v=mxgacjsx" title="Sweepy live demo: click around, nothing here touches your computer" loading="eager"></iframe></div></div>
+      <div class="viewport"><iframe src="/demo.html?app=1&v=mxn5mtg3" title="Sweepy live demo: click around, nothing here touches your computer" loading="eager"></iframe></div></div>
   </div>
 </div></section>
 
@@ -141,8 +141,8 @@
 (() => {
   const fr = document.querySelector('.demo-frame'), vp = fr.querySelector('.viewport'), ifr = vp.querySelector('iframe'), W = 1374, H = 894;
   const fit = () => {
-    const box = fr.parentElement.clientWidth - 2;
-    if (box < 700) { fr.style.width = ''; vp.style.height = '560px'; ifr.style.cssText = `width:${box}px;height:560px`; return; } // phones: the app's own mobile layout
+    const cs = getComputedStyle(fr.parentElement), box = fr.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2; // inside the card's padding
+    if (box < 700) { const aw = Math.max(box, 390), s = box / aw; fr.style.width = ''; vp.style.height = '560px'; ifr.style.cssText = `width:${aw}px;height:${560 / s}px;transform:scale(${s})`; return; } // phones: the app's own phone layout at 390px, scaled to fit
     fr.style.width = box + 'px'; // measure the top at full width first
     const top = fr.getBoundingClientRect().top + scrollY, w = Math.min(box, Math.max(640, (innerHeight - top - 40) * W / H)), s = w / W;
     fr.style.width = w + 'px'; vp.style.height = H * s + 'px';

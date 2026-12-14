@@ -83,7 +83,7 @@ footer nav a{transition:color .2s ease-out}footer nav a:hover{color:var(--purple
 .box h3{font-size:22px;margin-bottom:8px}.box p{color:var(--ink-2);margin:0 0 10px}
 .box pre{margin:10px 0 0;background:#17151f;color:#e7e5ef;border-radius:12px;padding:14px 16px;font:13px ui-monospace,Menlo,monospace;overflow-x:auto}
 .prose{max-width:760px;margin:0 auto}.prose h1{font-size:clamp(34px,5vw,52px);margin:10px 0 8px}.prose h2{font-size:24px;margin:34px 0 8px}
-.prose p,.prose li{color:var(--ink-2)}.prose .meta{color:var(--muted);font-size:14px}
+.prose p,.prose li{color:var(--ink-2)}.prose code{overflow-wrap:anywhere}.prose .meta{color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* home hero: headline, then the live demo window filling the rest of the first screen; Mochi peeks out below */
@@ -218,3 +218,4 @@ footer .foot-coffee{display:inline-flex;align-items:center;gap:6px}footer .foot-
 .lang-pick select{font:inherit;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:9999px;padding:6px 12px;cursor:pointer;transition:border-color .2s ease-out}
 .lang-pick select:hover{border-color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){footer{padding-top:56px}.term pre{font-size:13px;padding:18px 16px}} /* phones: less gap above the footer, more of each command visible */

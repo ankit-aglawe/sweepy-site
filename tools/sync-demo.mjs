@@ -23,6 +23,7 @@ swap(/<title>[^<]*<\/title>/.exec(html)[0], `<title>Sweepy · Your AI coding too
 .frame-top .dl{background:var(--yellow);color:var(--yellow-ink);border-color:transparent;font-weight:700;text-decoration:none}
 .frame-top .lnk{text-decoration:none;color:inherit}
 .foot a{color:inherit}
+@media (max-width:576px){.card.alert{flex-wrap:wrap}.card.alert>div{flex:1 1 calc(100% - 64px)}.card.alert .btn.sm{flex:1}} /* phones: buttons under the text */
 </style>`);
 swap('<span class="frame-right"><span class="ghost-pill">AI Tools</span><span class="ghost-pill on">Dev Cleanup</span></span>',
   '<span class="frame-right"><a class="ghost-pill lnk" href="/">Home</a><a class="ghost-pill dl" href="/download.html">Download</a></span>');
