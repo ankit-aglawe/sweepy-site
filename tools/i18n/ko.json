@@ -88,7 +88,6 @@
   "Download Sweepy for Mac, Windows and Linux": "Mac, Windows, Linux용 Sweepy 다운로드",
   "Download Sweepy, free, for Mac (Apple Silicon), Windows 10 and 11, and Linux (.deb and .rpm, x86_64 and ARM).": "Mac (Apple Silicon), Windows 10, 11, Linux (.deb, .rpm, x86_64, ARM)용 Sweepy를 무료로 다운로드하세요.",
   "Downloads": "다운로드",
-  "Questions: <a>[contact email]</a>": "문의: <a>[contact email]</a>",
   "Sweepy collects no personal data, so there's nothing to sell or share.": "Sweepy는 개인정보를 수집하지 않으니, 판매하거나 공유할 것도 없어요.",
   "Selling or sharing data": "데이터 판매 또는 공유",
   "Only what you confirm. It deletes or moves to the Trash the items you select, stops processes you pick, removes add-ons you pick, and changes sharing switches you turn off (keeping a backup of the file). System folders need your password, entered in your system's own password window; Sweepy never sees or stores it.": "확인한 것만 바꿔요. 선택한 항목을 삭제하거나 휴지통으로 옮기고, 고른 프로세스를 중지하고, 고른 애드온을 제거하고, 끈 공유 스위치를 반영해요(파일 백업은 남겨 둬요). 시스템 폴더는 암호가 필요하고, 암호는 시스템 자체 암호 창에 입력해요. Sweepy는 암호를 보거나 저장하지 않아요.",
@@ -101,7 +100,6 @@
   "To show what uses space and memory, Sweepy reads file and folder sizes in your home folder and a few system folders, the list of running processes and open network connections, the settings files of AI coding tools (for example <code>~/.claude/settings.json</code>) and the add-ons those tools have installed. The result is saved on your Mac in <code>~/Library/Application Support/sh.sweepy.app/scan.json</code> (on Linux, <code>~/.local/share/sh.sweepy.app/scan.json</code>). It is never uploaded.": "무엇이 공간과 메모리를 쓰는지 보여 주려고, Sweepy는 홈 폴더와 몇몇 시스템 폴더의 파일·폴더 크기, 실행 중인 프로세스 목록과 열린 네트워크 연결, AI 코딩 도구의 설정 파일(예: <code>~/.claude/settings.json</code>), 그리고 그 도구들이 설치한 애드온을 읽어요. 결과는 Mac의 <code>~/Library/Application Support/sh.sweepy.app/scan.json</code>(Linux는 <code>~/.local/share/sh.sweepy.app/scan.json</code>)에 저장돼요. 절대 업로드하지 않아요.",
   "What Sweepy reads": "Sweepy가 읽는 것",
   "Sweepy runs on your computer (Mac, Windows or Linux). Your scan, your files and your settings stay there. We don't collect usage stats, crash reports or any personal data, and there's no account.": "Sweepy는 내 컴퓨터(Mac, Windows, Linux)에서 실행돼요. 스캔 결과, 파일, 설정은 모두 그곳에 남아요. 사용 통계, 충돌 보고서, 개인정보는 일절 수집하지 않고, 계정도 없어요.",
-  "Last updated: [date]": "최종 업데이트: [date]",
   "Privacy · Sweepy": "개인정보 처리방침 · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepy는 계정도 추적도 없고, 스캔 결과는 컴퓨터 밖으로 나가지 않아요. Sweepy가 읽는 것과, 선택할 때만 나가는 몇 가지를 알려 드려요.",
   "Download .dmg": ".dmg 다운로드",
@@ -128,5 +126,7 @@
   "Sweepy - Featured on Startup Fame": "Sweepy - Featured on Startup Fame",
   "Listed on MacPip": "Listed on MacPip",
   "Launch Llama Tools": "Launch Llama Tools",
-  "Fazier badge": "Fazier badge"
+  "Fazier badge": "Fazier badge",
+  "Last updated: 14 December 2026": "최종 업데이트: 2026년 12월 14일",
+  "Questions: <a>open an issue on GitHub</a>": "문의: <a>GitHub에 이슈 등록</a>"
 }

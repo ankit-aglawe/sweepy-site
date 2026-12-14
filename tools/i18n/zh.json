@@ -88,7 +88,6 @@
   "Download Sweepy for Mac, Windows and Linux": "下载 Sweepy：Mac、Windows 和 Linux 版",
   "Download Sweepy, free, for Mac (Apple Silicon), Windows 10 and 11, and Linux (.deb and .rpm, x86_64 and ARM).": "免费下载 Sweepy，支持 Mac（Apple Silicon）、Windows 10 和 11，以及 Linux（.deb 和 .rpm，x86_64 和 ARM）。",
   "Downloads": "下载",
-  "Questions: <a>[contact email]</a>": "有疑问：<a>[contact email]</a>",
   "Sweepy collects no personal data, so there's nothing to sell or share.": "Sweepy 不收集任何个人数据，所以没有什么可出售或共享的。",
   "Selling or sharing data": "出售或共享数据",
   "Only what you confirm. It deletes or moves to the Trash the items you select, stops processes you pick, removes add-ons you pick, and changes sharing switches you turn off (keeping a backup of the file). System folders need your password, entered in your system's own password window; Sweepy never sees or stores it.": "只改动你确认过的内容。它会删除你选中的项目或把它们移到废纸篓，停止你选中的进程，移除你选中的扩展，并修改你关掉的共享开关（同时保留文件备份）。系统文件夹需要你的密码，密码在系统自己的密码窗口里输入；Sweepy 不会看到，也不会保存它。",
@@ -101,7 +100,6 @@
   "To show what uses space and memory, Sweepy reads file and folder sizes in your home folder and a few system folders, the list of running processes and open network connections, the settings files of AI coding tools (for example <code>~/.claude/settings.json</code>) and the add-ons those tools have installed. The result is saved on your Mac in <code>~/Library/Application Support/sh.sweepy.app/scan.json</code> (on Linux, <code>~/.local/share/sh.sweepy.app/scan.json</code>). It is never uploaded.": "为了显示哪些东西占用了空间和内存，Sweepy 会读取你的个人文件夹和少数系统文件夹中的文件及文件夹大小、正在运行的进程列表和打开的网络连接、AI 编程工具的设置文件（例如 <code>~/.claude/settings.json</code>），以及这些工具安装的扩展。结果保存在你 Mac 上的 <code>~/Library/Application Support/sh.sweepy.app/scan.json</code>（Linux 上是 <code>~/.local/share/sh.sweepy.app/scan.json</code>），绝不会上传。",
   "What Sweepy reads": "Sweepy 会读取什么",
   "Sweepy runs on your computer (Mac, Windows or Linux). Your scan, your files and your settings stay there. We don't collect usage stats, crash reports or any personal data, and there's no account.": "Sweepy 在你的电脑上运行（Mac、Windows 或 Linux）。你的扫描结果、文件和设置都留在那里。我们不收集使用统计、崩溃报告或任何个人数据，也没有账号。",
-  "Last updated: [date]": "最后更新：[date]",
   "Privacy · Sweepy": "隐私 · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepy 无需账号、不做追踪，你的扫描结果从不离开你的电脑。这里说明它会读取什么，以及哪些少量内容只在你选择时才会离开。",
   "Download .dmg": "下载 .dmg",
@@ -128,5 +126,7 @@
   "Sweepy - Featured on Startup Fame": "Sweepy - Featured on Startup Fame",
   "Listed on MacPip": "Listed on MacPip",
   "Launch Llama Tools": "Launch Llama Tools",
-  "Fazier badge": "Fazier badge"
+  "Fazier badge": "Fazier badge",
+  "Last updated: 14 December 2026": "最后更新：2026年12月14日",
+  "Questions: <a>open an issue on GitHub</a>": "有疑问：<a>在 GitHub 上提交 Issue</a>"
 }

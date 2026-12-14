@@ -88,7 +88,6 @@
   "Download Sweepy for Mac, Windows and Linux": "Descarga Sweepy para Mac, Windows y Linux",
   "Download Sweepy, free, for Mac (Apple Silicon), Windows 10 and 11, and Linux (.deb and .rpm, x86_64 and ARM).": "Descarga Sweepy gratis para Mac (Apple Silicon), Windows 10 y 11, y Linux (.deb y .rpm, x86_64 y ARM).",
   "Downloads": "Descargas",
-  "Questions: <a>[contact email]</a>": "Preguntas: <a>[contact email]</a>",
   "Sweepy collects no personal data, so there's nothing to sell or share.": "Sweepy no recoge datos personales, así que no hay nada que vender ni compartir.",
   "Selling or sharing data": "Vender o compartir datos",
   "Only what you confirm. It deletes or moves to the Trash the items you select, stops processes you pick, removes add-ons you pick, and changes sharing switches you turn off (keeping a backup of the file). System folders need your password, entered in your system's own password window; Sweepy never sees or stores it.": "Solo lo que confirmas. Borra o mueve a la Papelera los elementos que seleccionas, detiene los procesos que eliges, quita los complementos que eliges y cambia las opciones de compartir que desactivas (guardando una copia del archivo). Las carpetas del sistema necesitan tu contraseña, que escribes en la propia ventana de contraseña de tu sistema; Sweepy nunca la ve ni la guarda.",
@@ -101,7 +100,6 @@
   "To show what uses space and memory, Sweepy reads file and folder sizes in your home folder and a few system folders, the list of running processes and open network connections, the settings files of AI coding tools (for example <code>~/.claude/settings.json</code>) and the add-ons those tools have installed. The result is saved on your Mac in <code>~/Library/Application Support/sh.sweepy.app/scan.json</code> (on Linux, <code>~/.local/share/sh.sweepy.app/scan.json</code>). It is never uploaded.": "Para mostrar qué usa espacio y memoria, Sweepy lee los tamaños de archivos y carpetas de tu carpeta de inicio y de algunas carpetas del sistema, la lista de procesos en ejecución y de conexiones de red abiertas, los archivos de ajustes de las herramientas de IA para programar (por ejemplo <code>~/.claude/settings.json</code>) y los complementos que esas herramientas han instalado. El resultado se guarda en tu Mac en <code>~/Library/Application Support/sh.sweepy.app/scan.json</code> (en Linux, <code>~/.local/share/sh.sweepy.app/scan.json</code>). Nunca se sube.",
   "What Sweepy reads": "Qué lee Sweepy",
   "Sweepy runs on your computer (Mac, Windows or Linux). Your scan, your files and your settings stay there. We don't collect usage stats, crash reports or any personal data, and there's no account.": "Sweepy funciona en tu equipo (Mac, Windows o Linux). Tu escaneo, tus archivos y tus ajustes se quedan ahí. No recogemos estadísticas de uso, informes de fallos ni ningún dato personal, y no hay cuenta.",
-  "Last updated: [date]": "Última actualización: [date]",
   "Privacy · Sweepy": "Privacidad · Sweepy",
   "Sweepy has no account and no tracking, and your scan never leaves your computer. What it reads, and the few things that leave only when you choose.": "Sweepy no tiene cuenta ni rastreo, y tu escaneo nunca sale de tu equipo. Qué lee, y las pocas cosas que salen solo cuando tú eliges.",
   "Download .dmg": "Descargar .dmg",
@@ -128,5 +126,7 @@
   "Sweepy - Featured on Startup Fame": "Sweepy - Featured on Startup Fame",
   "Listed on MacPip": "Listed on MacPip",
   "Launch Llama Tools": "Launch Llama Tools",
-  "Fazier badge": "Fazier badge"
+  "Fazier badge": "Fazier badge",
+  "Last updated: 14 December 2026": "Última actualización: 14 de diciembre de 2026",
+  "Questions: <a>open an issue on GitHub</a>": "Preguntas: <a>abre un issue en GitHub</a>"
 }
