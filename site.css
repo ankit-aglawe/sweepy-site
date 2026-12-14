@@ -70,7 +70,9 @@ footer nav a{transition:color .2s ease-out}footer nav a:hover{color:var(--purple
 .foot-bottom p{margin:0}.foot-note::before{content:"·";margin-right:10px}
 .foot-bottom .lang-pick{margin-left:auto}
 /* "Featured on" launch-site badges, one row. Keep each link's href: the sites check for it. */
-.foot-seen{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding-bottom:24px;font-size:13px;color:var(--muted)}
+.foot-seen{display:flex;align-items:center;gap:18px;padding-bottom:24px;font-size:13px;color:var(--muted);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.foot-seen::-webkit-scrollbar{display:none} /* one line; scrolls sideways on narrow screens */
+.foot-seen>*{flex:none}
 .foot-seen a{display:inline-flex;align-items:center;height:30px;transition:transform .2s ease-out}
 .foot-seen a:hover{transform:translateY(-1px)}
 .foot-seen img{height:30px;width:auto}
