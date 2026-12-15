@@ -36,7 +36,7 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
 .nav .btn,.nav .btn:hover{height:42px;padding:0 18px;font-size:14px;box-shadow:none}
 .nav .coffee svg{width:17px;height:17px}
 .nav-ctas{margin-left:auto;display:flex;gap:10px}
-@media (max-width:560px){.nav .coffee{padding:0 14px}.nav .coffee span{display:none}} /* phones: just the cup */
+@media (max-width:560px){.nav-ctas{gap:6px}.nav .btn,.nav .btn:hover{padding:0 14px}.nav .coffee,.nav .gh{width:40px;padding:0;justify-content:center}.nav .coffee span,.nav .gh span{display:none}} /* phones: icon-only coffee and star */
 
 /* hero */
 .hero{padding:16px 0 0}
