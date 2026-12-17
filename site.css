@@ -221,16 +221,3 @@ footer .foot-coffee{display:inline-flex;align-items:center;gap:6px}footer .foot-
 .lang-pick select:hover{border-color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:560px){footer{padding-top:56px}.term pre{font-size:13px;padding:18px 16px}} /* phones: less gap above the footer, more of each command visible */
-
-/* launch day only (Product Hunt, Wed 16 Dec): top bar + hero badge. Remove after. */
-.ph-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 16px;background:var(--ink);color:#fff;font-size:14.5px;text-decoration:none;text-align:center;flex-wrap:wrap}
-.ph-bar b{font-weight:700}
-.ph-bar .ph-mid{color:#ffffffb8}
-.ph-bar .ph-go{color:var(--yellow);font-weight:700}
-.ph-bar:hover .ph-go{text-decoration:underline}
-.ph-dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ff6154;color:#fff;font-size:13px;font-weight:800}
-.hero .ph-badge{display:inline-block;line-height:0;border-radius:10px;transition:transform .2s ease-out}
-.hero .ph-badge:hover{transform:translateY(-2px)}
-.hero .ph-badge img{width:220px;height:auto}
-.hero .ph-badge + h1{margin-top:18px}
-@media (max-width:700px){.ph-bar .ph-mid{display:none}.hero .ph-badge img{width:190px}}
